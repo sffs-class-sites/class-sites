@@ -638,6 +638,12 @@
    "stream": "school",
    "date": "2026-12-01",
    "subject": "[SFFS] Enrollment Deposits for the 2027-2028 School Year"
+  },
+  {
+   "id": "d1-1201",
+   "stream": "digest-1",
+   "date": "2026-12-01",
+   "subject": "SFFS 1st Grade | Room Parent Digest | 12-01-26"
   }
  ],
  "topics": [
@@ -2452,11 +2458,11 @@
    "links": [
     {
      "label": "SFFS sign-up sheet",
-     "url": "https://docs.google.com/spreadsheets/d/1D3ihbgOvr-Bs50Gt4D9Uxt-UbxCf8tzQ/edit?gid=792802364#gid=792802364"
+     "url": "https://docs.google.com/spreadsheets/d/1D3ihbgOvr-Bs50Gt4D9Uxt-UbxCf8tzQ/edit?gid=302855611#gid=302855611"
     },
     {
      "label": "Civic Joy Fund registration",
-     "url": "https://www.mobilize.us/civicjoyfund/event/757470/"
+     "url": "https://www.mobilize.us/civicjoyfund/event/786831/"
     }
    ],
    "updates": [
@@ -2464,6 +2470,11 @@
      "source": "cb-1112",
      "date": "2026-11-12",
      "note": "Announced."
+    },
+    {
+     "source": "d1-1201",
+     "date": "2026-12-01",
+     "note": "Links updated: Civic Joy Fund registration now points to the Dec 13 event."
     }
    ]
   },
@@ -2798,15 +2809,20 @@
     "1"
    ],
    "title": "1st grade parents' happy hour (standing)",
-   "summary": "Room parents are setting up a standing happy hour for adults. First date held: Thu Oct 22. Details and full schedule were promised in a later email.",
+   "summary": "Room parents host a standing happy hour for 1st grade parents and guardians. First one was Thu Oct 22; the next is Thu Jan 7. Details to follow in a later email.",
    "when": {
-    "date": "2026-10-22"
+    "date": "2027-01-07"
    },
    "updates": [
     {
      "source": "d1-0922",
      "date": "2026-09-22",
      "note": "Save the date."
+    },
+    {
+     "source": "d1-1201",
+     "date": "2026-12-01",
+     "note": "Next date: Thu Jan 7; details to follow."
     }
    ]
   },
@@ -2817,7 +2833,7 @@
     "1"
    ],
    "title": "1st grade teacher appreciation",
-   "summary": "Volunteer for a monthly lunch for homeroom and specialty teachers, or sign up to bring something small or homemade to your homeroom teachers. Now organised from the Class Page.",
+   "summary": "Volunteer for a monthly lunch for homeroom and specialty teachers, or sign up to bring something small or homemade to your homeroom teachers. Sign-ups for January (bring a little something or host a lunch) are open on the Class Page.",
    "links": [
     {
      "label": "Sign-up",
@@ -2834,8 +2850,14 @@
      "source": "d1-1006",
      "date": "2026-10-07",
      "note": "Moved to the Class Page; lunch options list coming."
+    },
+    {
+     "source": "d1-1201",
+     "date": "2026-12-01",
+     "note": "January sign-ups open: Bring a little something or host a lunch."
     }
-   ]
+   ],
+   "action": "Sign up"
   },
   {
    "id": "g3-padlet-and-doc",
@@ -4238,6 +4260,72 @@
      "source": "sc-1201b",
      "date": "2026-12-01",
      "note": "Reminder sent, with the deposit amounts."
+    }
+   ]
+  },
+  {
+   "id": "g1-class-playdate-2026-12-20",
+   "kind": "event",
+   "audience": [
+    "1"
+   ],
+   "title": "1st grade class playdate",
+   "summary": "Save the date: A 1st grade class playdate on Sun Dec 20. Details to follow.",
+   "when": {
+    "date": "2026-12-20"
+   },
+   "updates": [
+    {
+     "source": "d1-1201",
+     "date": "2026-12-01",
+     "note": "Save the date."
+    }
+   ]
+  },
+  {
+   "id": "g1-camping-interest-2027",
+   "kind": "notice",
+   "audience": [
+    "1"
+   ],
+   "title": "1st grade spring camping: Interest form",
+   "summary": "Room parents are planning a spring camping trip for 1st grade families. If you haven't yet, fill out the camping interest form so they can plan.",
+   "action": "Fill out the form",
+   "links": [
+    {
+     "label": "Camping interest form",
+     "url": "https://docs.google.com/forms/d/e/1FAIpQLScdRR9XQU2JZxS_3XgLsPSJHeqstKMiFgDdyC-8o2N7ljRBIQ/viewform"
+    }
+   ],
+   "updates": [
+    {
+     "source": "d1-1201",
+     "date": "2026-12-01",
+     "note": "Interest form shared."
+    }
+   ]
+  },
+  {
+   "id": "teacher-holiday-treats-2026-12-17",
+   "kind": "volunteer",
+   "audience": "all",
+   "title": "Holiday dessert and cider for teachers",
+   "summary": "Bring baked goods or treats on Thu Dec 17 to thank the teachers before winter break. Homemade or store-bought, all contributions welcome. Sign up to say what you'll bring.",
+   "when": {
+    "date": "2026-12-17"
+   },
+   "action": "Sign up",
+   "links": [
+    {
+     "label": "Treats sign-up",
+     "url": "https://www.signupgenius.com/go/805084CA4AC28ABFB6-67578522-holiday"
+    }
+   ],
+   "updates": [
+    {
+     "source": "d1-1201",
+     "date": "2026-12-01",
+     "note": "Announced."
     }
    ]
   }
