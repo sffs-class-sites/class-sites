@@ -9,7 +9,7 @@
   "last_day": "2027-06-09",
   "end_year": 2027
  },
- "built_through": "2026-11-19",
+ "built_through": "2026-12-01",
  "log": {
   "note": "Full text of every email lives in Google Docs in the bot's Drive, one document per stream per school year. Each email is a dated heading; the pipeline fills doc_url and the per-source anchor once the documents exist.",
   "docs": {
@@ -626,6 +626,18 @@
    "stream": "circle-back",
    "date": "2026-11-19",
    "subject": "SFFS Circle Back: November 19, 2026"
+  },
+  {
+   "id": "sc-1201",
+   "stream": "school",
+   "date": "2026-12-01",
+   "subject": "Pajama + Stuffy Day - tomorrow 12/2!"
+  },
+  {
+   "id": "sc-1201b",
+   "stream": "school",
+   "date": "2026-12-01",
+   "subject": "[SFFS] Enrollment Deposits for the 2027-2028 School Year"
   }
  ],
  "topics": [
@@ -4192,6 +4204,40 @@
      "source": "cb-1119",
      "date": "2026-11-19",
      "note": "Announced, with RSVP form."
+    }
+   ]
+  },
+  {
+   "id": "c1-pajama-stuffy-day-2026-12-02",
+   "kind": "event",
+   "audience": [
+    "1"
+   ],
+   "title": "Pajama and Stuffy Day (Wed Dec 2), Gavin and Olivia's class",
+   "summary": "Gavin and Olivia's 1st grade class filled its marble jar, earned by raising hands to speak and walking quietly in the hallways. To celebrate, students may wear cozy pajamas to school on Wed Dec 2 and bring one small or medium stuffy that fits in a backpack.",
+   "when": {
+    "date": "2026-12-02",
+    "location": "SFFS"
+   },
+   "updates": [
+    {
+     "source": "sc-1201",
+     "date": "2026-12-01",
+     "note": "Announced the day before."
+    }
+   ]
+  },
+  {
+   "id": "enrollment-deposit-2027-28",
+   "kind": "notice",
+   "audience": "all",
+   "title": "Enrollment deposit with 2027-28 re-enrollment",
+   "summary": "From 2027-28, re-enrolling comes with a non-refundable enrollment deposit, due with the re-enrollment contract in February: $250 per student for families receiving adjusted tuition, $2,500 per student for all others. It is not an extra cost: The full deposit is credited toward 2027-28 tuition, but it is not returned if you re-enroll and then do not come back. Questions about re-enrollment go to admissions@sffriendsschool.org; questions about the deposit or your account go to the Business Office at bo@sffriendsschool.org.",
+   "updates": [
+    {
+     "source": "sc-1201b",
+     "date": "2026-12-01",
+     "note": "Reminder sent, with the deposit amounts."
     }
    ]
   }
