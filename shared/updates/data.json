@@ -9,7 +9,7 @@
   "last_day": "2027-06-09",
   "end_year": 2027
  },
- "built_through": "2026-12-01",
+ "built_through": "2026-12-02",
  "log": {
   "note": "Full text of every email lives in Google Docs in the bot's Drive, one document per stream per school year. Each email is a dated heading; the pipeline fills doc_url and the per-source anchor once the documents exist.",
   "docs": {
@@ -644,6 +644,12 @@
    "stream": "digest-1",
    "date": "2026-12-01",
    "subject": "SFFS 1st Grade | Room Parent Digest | 12-01-26"
+  },
+  {
+   "id": "d3-1202",
+   "stream": "digest-3",
+   "date": "2026-12-02",
+   "subject": "SFFS 3rd Grade | Room Parent Digest | 12-1-26"
   }
  ],
  "topics": [
@@ -4326,6 +4332,73 @@
      "source": "d1-1201",
      "date": "2026-12-01",
      "note": "Announced."
+    }
+   ]
+  },
+  {
+   "id": "g3-field-trip-oakland-museum-2027-01-14",
+   "kind": "event",
+   "audience": [
+    "3"
+   ],
+   "title": "3rd grade field trip: Oakland Museum",
+   "summary": "Save the date: The first of three 3rd grade field trips in the new year, on Thu Jan 14. More details to follow. Parent chaperone sign-ups open Thu Dec 3 at 7pm.",
+   "when": {
+    "date": "2027-01-14",
+    "location": "Oakland Museum"
+   },
+   "action": "Sign up to chaperone",
+   "links": [
+    {
+     "label": "Chaperone sign-up",
+     "url": "https://www.signupgenius.com/go/805084CA4AC28ABFB6-67979274-3rdgrade#/"
+    }
+   ],
+   "updates": [
+    {
+     "source": "d3-1202",
+     "date": "2026-12-02",
+     "note": "Announced; chaperone sign-ups open Dec 3 at 7pm."
+    }
+   ]
+  },
+  {
+   "id": "g3-field-trip-chinatown-2027-02-26",
+   "kind": "event",
+   "audience": [
+    "3"
+   ],
+   "title": "3rd grade field trip: Chinatown",
+   "summary": "Save the date: A 3rd grade field trip to Chinatown on Fri Feb 26. More details to follow.",
+   "when": {
+    "date": "2027-02-26",
+    "location": "Chinatown"
+   },
+   "updates": [
+    {
+     "source": "d3-1202",
+     "date": "2026-12-02",
+     "note": "Save the date."
+    }
+   ]
+  },
+  {
+   "id": "g3-field-trip-angel-island-2027-03-29",
+   "kind": "event",
+   "audience": [
+    "3"
+   ],
+   "title": "3rd grade field trip: Angel Island",
+   "summary": "Save the date: An all-day 3rd grade field trip to Angel Island on Mon Mar 29, back around 4pm. More details to follow.",
+   "when": {
+    "date": "2027-03-29",
+    "location": "Angel Island"
+   },
+   "updates": [
+    {
+     "source": "d3-1202",
+     "date": "2026-12-02",
+     "note": "Save the date; all day, back around 4pm."
     }
    ]
   }
