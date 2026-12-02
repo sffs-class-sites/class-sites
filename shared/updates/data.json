@@ -650,6 +650,18 @@
    "stream": "digest-3",
    "date": "2026-12-02",
    "subject": "SFFS 3rd Grade | Room Parent Digest | 12-1-26"
+  },
+  {
+   "id": "t1-1202",
+   "stream": "teachers-1",
+   "date": "2026-12-02",
+   "subject": "Field Trip to Slide Ranch December 4, 2026"
+  },
+  {
+   "id": "t1-1202b",
+   "stream": "teachers-1",
+   "date": "2026-12-02",
+   "subject": "Reminder: Math Morning tomorrow!"
   }
  ],
  "topics": [
@@ -2757,7 +2769,7 @@
     "1"
    ],
    "title": "1st grade field trip: Slide Ranch",
-   "summary": "Field trip to Slide Ranch on Fri Dec 4, an educational farm on the coast about 30 minutes north of the Golden Gate Bridge. Fill out the online participation waiver before Dec 2. Students may milk a goat, feed chickens, plant in the garden, hike or explore tide pools. Dress in layers with a hat and windbreaker, clothes that can get dirty and sturdy closed-toe shoes (required); a rain jacket or rain pants and sunscreen are recommended. Pack lunch, snacks and a reusable water bottle in reusable containers: Lunch is not provided, and all trash comes home. Do a tick check when your child gets home. Teachers will draw 2–3 chaperones with a wheel of names and contact them directly.",
+   "summary": "Field trip to Slide Ranch on Fri Dec 4, an educational farm on the coast about 30 minutes north of the Golden Gate Bridge. Fill out the online participation waiver before Dec 2. Students may milk a goat, feed chickens, plant in the garden, hike or explore tide pools. Dress in layers with a hat and windbreaker, clothes that can get dirty and sturdy closed-toe shoes (required); a rain jacket or rain pants and sunscreen are recommended. Pack lunch, snacks and a reusable water bottle in reusable containers: Lunch is not provided, and all trash comes home. Do a tick check when your child gets home. Chaperones have been chosen. Rain is no longer forecast, but send a raincoat, rain boots and a change of clothes just in case; the teachers are watching the roads and weather with Slide Ranch.",
    "when": {
     "date": "2026-12-04",
     "location": "Slide Ranch"
@@ -2782,6 +2794,11 @@
      "source": "t1-1116",
      "date": "2026-11-16",
      "note": "Announced, with the waiver form due before Dec 2. Chaperones will be drawn by the teachers."
+    },
+    {
+     "source": "t1-1202",
+     "date": "2026-12-02",
+     "note": "Reminder: Rain is no longer forecast, but send rain gear and a change of clothes. Chaperones confirmed."
     }
    ]
   },
@@ -4015,7 +4032,7 @@
     "2"
    ],
    "title": "1st and 2nd grade Family Math Morning, Thu Dec 3",
-   "summary": "Thursday Dec 3, 8:40–9:20, starting in the Meeting Room and moving to classrooms. Families are invited to do math alongside their child: A short talk on how SFFS teaches math (math talks, games, collaborative problem-solving, learning from mistakes), then hands-on activities. RSVP with the school's form.",
+   "summary": "Thursday Dec 3, 8:40–9:20, starting in the Meeting Room and moving to classrooms. Families are invited to do math alongside their child: A short talk on how SFFS teaches math (math talks, games, collaborative problem-solving, learning from mistakes), then hands-on activities. 1st graders will show their math work and play domino math games with you. 1st grade families who can't come should reply to the teachers' email. RSVP with the school's form.",
    "when": {
     "date": "2026-12-03",
     "start_time": "08:40",
@@ -4034,6 +4051,11 @@
      "source": "sc-1110",
      "date": "2026-11-10",
      "note": "Announced, with RSVP form."
+    },
+    {
+     "source": "t1-1202b",
+     "date": "2026-12-02",
+     "note": "1st grade reminder: Domino math games; reply to the teachers' email if you can't attend."
     }
    ]
   },
