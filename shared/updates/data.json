@@ -9,7 +9,7 @@
   "last_day": "2027-06-09",
   "end_year": 2027
  },
- "built_through": "2026-12-02",
+ "built_through": "2026-12-03",
  "log": {
   "note": "Full text of every email lives in Google Docs in the bot's Drive, one document per stream per school year. Each email is a dated heading; the pipeline fills doc_url and the per-source anchor once the documents exist.",
   "docs": {
@@ -662,6 +662,12 @@
    "stream": "teachers-1",
    "date": "2026-12-02",
    "subject": "Reminder: Math Morning tomorrow!"
+  },
+  {
+   "id": "cb-1203",
+   "stream": "circle-back",
+   "date": "2026-12-03",
+   "subject": "SFFS Circle Back: December 3, 2026"
   }
  ],
  "topics": [
@@ -1331,7 +1337,7 @@
    "kind": "event",
    "audience": "all",
    "title": "GrandFriends Day",
-   "summary": "Grandparents and special friends visit on Fri Nov 20: Welcome reception and student performances in the Gym at 10:00, then classroom visits, wrapping up at 11:30. Registration is full and closed: No more attendees can be added. If you registered, fill in the dismissal form so the school knows how your child gets home. Nov 20 is an early dismissal day for all students at 11:30; ED/A3 available, bring a lunch (no ChoiceLunch). 1st and 2nd graders dance in the program: Dress them in black pants and a white top, with comfortable, secure shoes that are not slippery, and avoid dresses (the dance has kneeling and moving up and down). 1st grade: Tell the teachers if your child will not have a GrandFriend there. Questions: See the FAQ or write to Viv Racz (vracz@sffriendsschool.org).",
+   "summary": "Grandparents and special friends visit on Fri Nov 20: Welcome reception and student performances in the Gym at 10:00, then classroom visits, wrapping up at 11:30. Registration is full and closed: No more attendees can be added. If you registered, fill in the dismissal form so the school knows how your child gets home. Nov 20 is an early dismissal day for all students at 11:30; ED/A3 available, bring a lunch (no ChoiceLunch). 1st and 2nd graders dance in the program: Dress them in black pants and a white top, with comfortable, secure shoes that are not slippery, and avoid dresses (the dance has kneeling and moving up and down). 1st grade: Tell the teachers if your child will not have a GrandFriend there. Questions: See the FAQ or write to Viv Racz (vracz@sffriendsschool.org). Photos from the day are posted to view and download.",
    "when": {
     "date": "2026-11-20",
     "start_time": "10:00",
@@ -1359,6 +1365,10 @@
     {
      "label": "FAQ",
      "url": "https://www.boostmyschool.com/orgs/sffriendsschool/events/grandfriends/faq"
+    },
+    {
+     "label": "GrandFriends Day photos",
+     "url": "https://kitsuda.smugmug.com/Client-Galleries/2026-Clients/Misc/112026-Grandfriends-Day/n-H4tzfG"
     }
    ],
    "updates": [
@@ -1401,6 +1411,11 @@
      "source": "cb-1119",
      "date": "2026-11-19",
      "note": "Registration is at capacity and closed; if you registered, fill in the dismissal form."
+    },
+    {
+     "source": "cb-1203",
+     "date": "2026-12-03",
+     "note": "Photos posted."
     }
    ],
    "deadline": {
@@ -1522,7 +1537,7 @@
    "kind": "event",
    "audience": "all",
    "title": "SFFS Craft Fair",
-   "summary": "A festive bazaar of crafts and food made by the community, open to all (invite family and friends; prospective families are invited too), with a Sporting Gear Swap, a 4th grade cafe and a PGA Service Committee table assembling 250 hygiene kits with Simply the Basics for neighbors in the Mission. You can sponsor items for the kits from a wishlist. Middle Schoolers, parents from every grade, faculty and staff can sell: Sign up as a vendor by Fri Dec 4. Middle School vendors must attend a training at 11:45 in the Learning Commons; it was announced for Fri Nov 13, and the Nov 19 email again says \"tomorrow\", so check the email.",
+   "summary": "A festive bazaar of crafts and food made by the community, open to all (invite family and friends; prospective families are invited too), with a Sporting Gear Swap (drop unwanted sports gear in the collection bin Mon Dec 7 to Fri Dec 11; parent volunteers set it out at the fair and unclaimed items go to local nonprofits), a 4th grade cafe and a PGA Service Committee table assembling 250 hygiene kits with Simply the Basics for neighbors in the Mission. You can sponsor items for the kits from a wishlist. Middle Schoolers, parents from every grade, faculty and staff can sell: Sign up as a vendor by Fri Dec 4. Middle School vendors must attend a training at 11:45 in the Learning Commons; it was announced for Fri Nov 13, and the Nov 19 email again says \"tomorrow\", so check the email.",
    "when": {
     "date": "2026-12-12",
     "start_time": "13:00",
@@ -1547,6 +1562,10 @@
     {
      "label": "Hygiene kit wishlist",
      "url": "https://www.amazon.com/hz/wishlist/ls/2056WF74KMK1I"
+    },
+    {
+     "label": "Sporting Gear Swap details",
+     "url": "https://sites.google.com/sffriendsschool.org/sffs-craft-fair-committee/sports-gear-swap"
     }
    ],
    "updates": [
@@ -1564,6 +1583,11 @@
      "source": "cb-1119",
      "date": "2026-11-19",
      "note": "Service table: 250 hygiene kits; wishlist added for sponsoring supplies. The vendor training line again says \"tomorrow\"."
+    },
+    {
+     "source": "cb-1203",
+     "date": "2026-12-03",
+     "note": "Vendor sign-up closes Fri Dec 4. Sporting Gear Swap: Drop off gear Dec 7–11."
     }
    ]
   },
@@ -1772,10 +1796,10 @@
    "kind": "notice",
    "audience": "all",
    "title": "Admissions: Open House and school tours",
-   "summary": "Know a family who might be interested in Friends? School tours run through mid-January. Spots are still open for Coffees with Brenda, Community Conversations (parent-hosted admissions events), the Belonging Dinner on Wed Dec 9 and Quaker Values Night on Thu Jan 7, and prospective families are invited to the Craft Fair on Sat Dec 12. Applications are due Fri Dec 18 for Kindergarten and Fri Jan 22 for grades 1–8. Questions to José Zamora (jzamora@sffriendsschool.org) or Chloe Campbell (ccampbell@sffriendsschool.org).",
+   "summary": "Know a family who might be interested in Friends? Remaining school tours, 9:00–11:00: Tue Dec 8, Tue Jan 5, Fri Jan 8 and Tue Jan 19. For Middle School: Virtual parent info sessions on Thu Dec 10 and Mon Jan 11 at 12:00, and an immersive visit for prospective students and their parents on Thu Jan 14 at 4:00. Families apply through Ravenna. Spots are still open for Coffees with Brenda, Community Conversations (parent-hosted admissions events), the Belonging Dinner on Wed Dec 9 and Quaker Values Night on Thu Jan 7, and prospective families are invited to the Craft Fair on Sat Dec 12. Applications are due Fri Dec 18 for Kindergarten and Fri Jan 22 for grades 1–8. Questions to José Zamora (jzamora@sffriendsschool.org) or Chloe Campbell (ccampbell@sffriendsschool.org).",
    "when": {
     "date": "2026-10-16",
-    "end": "2027-01-15"
+    "end": "2027-01-19"
    },
    "links": [
     {
@@ -1798,6 +1822,11 @@
      "source": "cb-1119",
      "date": "2026-11-19",
      "note": "Application deadlines: Kindergarten Dec 18, grades 1–8 Jan 22. Belonging Dinner Dec 9 and Quaker Values Night Jan 7 still have spots."
+    },
+    {
+     "source": "cb-1203",
+     "date": "2026-12-03",
+     "note": "Remaining tour dates listed (Dec 8, Jan 5, 8, 19); Middle School info sessions Dec 10 and Jan 11, immersive visit Jan 14."
     }
    ]
   },
@@ -2585,10 +2614,10 @@
    "kind": "notice",
    "audience": "middle",
    "title": "Middle School athletics: Volleyball and cross country",
-   "summary": "Circle Back lists each week's games. SFAL volleyball playoffs run to Fri Nov 13 at 3:15, and basketball season begins Mon Nov 16 at 3:15. The full schedule is in the Family Portal's athletics calendar.",
+   "summary": "Circle Back lists each week's games. SFAL volleyball playoffs ran to Fri Nov 13, and basketball season began Mon Nov 16. No games this week; basketball games begin Thu Dec 10. The full schedule is in the Family Portal's athletics calendar.",
    "when": {
     "date": "2026-11-06",
-    "end": "2026-11-16",
+    "end": "2026-12-10",
     "location": "SFFS"
    },
    "links": [
@@ -2617,6 +2646,11 @@
      "source": "cb-1112",
      "date": "2026-11-12",
      "note": "Basketball season begins Mon Nov 16."
+    },
+    {
+     "source": "cb-1203",
+     "date": "2026-12-03",
+     "note": "Basketball games begin Thu Dec 10."
     }
    ]
   },
@@ -2645,7 +2679,7 @@
    "kind": "volunteer",
    "audience": "lower",
    "title": "Volunteer with Lower School art",
-   "summary": "Weekly Thursday shifts prepping materials and mounting student work with art teacher Yara. No art experience needed. A few more parents are wanted on Thu Nov 19 to hang 3rd and 4th grade art before GrandFriends Day; use the same sign-up.",
+   "summary": "Weekly Thursday shifts prepping materials and mounting student work with art teacher Yara. No art experience needed. A few more parents are wanted on Thu Nov 19 to hang 3rd and 4th grade art before GrandFriends Day; use the same sign-up. The art studio also welcomes donations: Cardboard pieces, paper towel rolls, clean plastic yogurt or butter tubs (for water cups), old magazines, yarn scraps and buttons.",
    "links": [
     {
      "label": "Thursday prep shifts",
@@ -2667,6 +2701,11 @@
      "source": "d3-1117",
      "date": "2026-11-17",
      "note": "Extra help wanted Thu Nov 19 to hang 3rd and 4th grade art for GrandFriends Day."
+    },
+    {
+     "source": "cb-1203",
+     "date": "2026-12-03",
+     "note": "Donation wish list added: Cardboard, paper towel rolls, clean tubs, magazines, yarn scraps, buttons."
     }
    ]
   },
@@ -4338,7 +4377,7 @@
    "kind": "volunteer",
    "audience": "all",
    "title": "Holiday dessert and cider for teachers",
-   "summary": "Bring baked goods or treats on Thu Dec 17 to thank the teachers before winter break. Homemade or store-bought, all contributions welcome. Sign up to say what you'll bring.",
+   "summary": "The PGA Teacher & Staff Appreciation Committee hosts a holiday dessert and cider celebration on Thu Dec 17 to thank teachers and staff before winter break. Bring baked goods or treats, or help with the logistics; homemade or store-bought, all contributions welcome. Desserts are collected at morning carpool, so no extra trip or parking. Sign up to say what you'll bring.",
    "when": {
     "date": "2026-12-17"
    },
@@ -4354,6 +4393,11 @@
      "source": "d1-1201",
      "date": "2026-12-01",
      "note": "Announced."
+    },
+    {
+     "source": "cb-1203",
+     "date": "2026-12-03",
+     "note": "Hosted by the PGA; desserts collected at morning carpool, logistics helpers wanted."
     }
    ]
   },
@@ -4421,6 +4465,136 @@
      "source": "d3-1202",
      "date": "2026-12-02",
      "note": "Save the date; all day, back around 4pm."
+    }
+   ]
+  },
+  {
+   "id": "gender-expansive-parents-group-2026-12-07",
+   "kind": "event",
+   "audience": "all",
+   "title": "Support group for parents of gender expansive kids",
+   "summary": "A monthly group for caregivers of trans and gender exploring kids, led by Katherine Preston, Director of Counseling and Wellness: Share stories, resources and questions, and give and receive support. Parents and guardians new to the school are welcome. Joining for the first time? Email Katherine and she will send you the link.",
+   "when": {
+    "date": "2026-12-07",
+    "start_time": "12:00",
+    "end_time": "13:00",
+    "location": "Zoom"
+   },
+   "action": "Email for the link",
+   "updates": [
+    {
+     "source": "cb-1203",
+     "date": "2026-12-03",
+     "note": "Announced."
+    }
+   ]
+  },
+  {
+   "id": "shoe-drive-2026",
+   "kind": "event",
+   "audience": "all",
+   "title": "Shoe drive for children in Guatemala",
+   "summary": "The annual shoe drive with Walk to Change, an organization started by an SFFS alum from the school's first graduating class, gets proper footwear to children in rural Guatemala so they can walk to school safely. Bring new or gently used shoes of any size (athletic shoes, sandals, all welcome), each pair tied or taped together, to the carpool lane or walker entrances during drop-off on Fri Dec 11.",
+   "when": {
+    "date": "2026-12-11",
+    "start_time": "08:00",
+    "end_time": "08:30",
+    "location": "Carpool lane and walker entrances"
+   },
+   "action": "Donate shoes",
+   "links": [
+    {
+     "label": "About the shoe drive",
+     "url": "https://docs.google.com/document/d/1RYETDisoRjYIoZQ5GN-2Cd_hR7YAMWeGitImu_Pg_mY/edit?tab=t.0"
+    }
+   ],
+   "updates": [
+    {
+     "source": "cb-1203",
+     "date": "2026-12-03",
+     "note": "Announced."
+    }
+   ]
+  },
+  {
+   "id": "quaker-values-night-2027",
+   "kind": "event",
+   "audience": "all",
+   "title": "Quaker Values Night",
+   "summary": "The annual parent education evening on Quaker teaching and practice at SFFS. This year a panel of four alumni talks about their SFFS education and how it has shaped their lives. Please RSVP so the school knows how many to expect.",
+   "when": {
+    "date": "2027-01-07",
+    "start_time": "18:00",
+    "end_time": "19:00",
+    "location": "Meeting Room"
+   },
+   "action": "RSVP",
+   "links": [
+    {
+     "label": "RSVP",
+     "url": "https://forms.gle/9NPqMBks52pVhRiKA"
+    }
+   ],
+   "updates": [
+    {
+     "source": "cb-1203",
+     "date": "2026-12-03",
+     "note": "Announced, with RSVP form."
+    }
+   ]
+  },
+  {
+   "id": "winter-gift-teachers-2026",
+   "kind": "deadline",
+   "audience": "all",
+   "title": "Winter gift for teachers and staff",
+   "summary": "Parent volunteers are collecting a community gift from Friends families, given to every school employee as gift cards. Contribute online by Tue Dec 15; the FAQ has the details.",
+   "deadline": {
+    "date": "2026-12-15",
+    "what": "Contribute to the winter gift"
+   },
+   "action": "Contribute",
+   "links": [
+    {
+     "label": "Contribute",
+     "url": "https://my.cheddarup.com/c/friends-winter-gift-2026"
+    },
+    {
+     "label": "Gift collection FAQ",
+     "url": "https://docs.google.com/document/d/1TJI118X9oC-D7O4AB2BObuW1fKCvfP69_-cRQVxMC2s/edit?usp=sharing"
+    }
+   ],
+   "updates": [
+    {
+     "source": "cb-1203",
+     "date": "2026-12-03",
+     "note": "Announced; collection closes Dec 15."
+    }
+   ]
+  },
+  {
+   "id": "raising-boys-today-2026-12-09",
+   "kind": "event",
+   "audience": "all",
+   "title": "Raising Boys Today: Connection, Confidence, and Character (Town School)",
+   "summary": "A free evening panel hosted by Town School for Boys and Practice San Francisco on healthy boyhood, with Dr. Matt Englar-Carlson (Center for Boys and Men, CSU Fullerton) and authors Ruth Whippman (BoyMom) and Christopher Pepper (Talk to Your Boys). Books available afterwards. Registration required.",
+   "when": {
+    "date": "2026-12-09",
+    "start_time": "18:00",
+    "location": "Town School for Boys"
+   },
+   "action": "Register",
+   "links": [
+    {
+     "label": "Register (Eventbrite)",
+     "url": "https://www.eventbrite.com/e/raising-boys-today-connection-confidence-and-character-tickets-2003937920264"
+    }
+   ],
+   "updates": [
+    {
+     "source": "cb-1203",
+     "date": "2026-12-03",
+     "note": "Announced."
     }
    ]
   }
