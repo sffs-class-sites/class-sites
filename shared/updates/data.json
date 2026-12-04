@@ -9,7 +9,7 @@
   "last_day": "2027-06-09",
   "end_year": 2027
  },
- "built_through": "2026-12-03",
+ "built_through": "2026-12-04",
  "log": {
   "note": "Full text of every email lives in Google Docs in the bot's Drive, one document per stream per school year. Each email is a dated heading; the pipeline fills doc_url and the per-source anchor once the documents exist.",
   "docs": {
@@ -668,6 +668,12 @@
    "stream": "circle-back",
    "date": "2026-12-03",
    "subject": "SFFS Circle Back: December 3, 2026"
+  },
+  {
+   "id": "sc-1204",
+   "stream": "school",
+   "date": "2026-12-04",
+   "subject": "[SFFS] Winter Celebration and Candlelight Meeting for Worship"
   }
  ],
  "topics": [
@@ -1513,11 +1519,20 @@
    "kind": "event",
    "audience": "all",
    "title": "Winter Celebration",
-   "summary": "A school tradition on Fri Dec 18 in the SFFS Gym. All parents and guardians are welcome; because it is so popular, only parents and guardians please, to stay within the gym's capacity. Early dismissal day; ED/A3 available. Students wear a white shirt or top and black or navy pants for the performance.",
+   "summary": "A school tradition on Fri Dec 18, 10:00–11:30, in the SFFS Gym, with music and dance performances by students from every grade (7th grade only if in Jazz Band or World Band). Parents and guardians only, to stay within the gym's capacity. Early dismissal at 11:30: Every family must fill in the special dismissal form, including for students who self-dismiss. Lower School: Pick up from the classroom and check out with the teacher. Middle School: Meet your child in their morning meeting space (5th and 6th grade on the 3rd floor, 7th and 8th on the 2nd floor). Carpool runs 11:30–12:15. ED/A3 runs as usual, but there is no ChoiceLunch, so send lunch. Students wear a solid white top (no logos or graphics) and black or dark pants or a skirt. The performance will be shared via Circle Back in January.",
    "when": {
     "date": "2026-12-18",
+    "start_time": "10:00",
+    "end_time": "11:30",
     "location": "SFFS Gym"
    },
+   "action": "Fill in the dismissal form",
+   "links": [
+    {
+     "label": "Special dismissal form",
+     "url": "https://forms.gle/XRkQPdiP1THtL535A"
+    }
+   ],
    "official": true,
    "updates": [
     {
@@ -1529,6 +1544,11 @@
      "source": "cb-1119",
      "date": "2026-11-19",
      "note": "Attire added: White top, black or navy pants."
+    },
+    {
+     "source": "sc-1204",
+     "date": "2026-12-04",
+     "note": "Time set (10:00–11:30), dismissal form required, pickup places and carpool times added; no ChoiceLunch. Attire now dark pants or a skirt."
     }
    ]
   },
