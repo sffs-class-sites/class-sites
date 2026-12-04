@@ -674,6 +674,24 @@
    "stream": "school",
    "date": "2026-12-04",
    "subject": "[SFFS] Winter Celebration and Candlelight Meeting for Worship"
+  },
+  {
+   "id": "t1-1204",
+   "stream": "teachers-1",
+   "date": "2026-12-04",
+   "subject": "1st Grade Newsletter: December 4, 2026"
+  },
+  {
+   "id": "t3-1204",
+   "stream": "teachers-3",
+   "date": "2026-12-04",
+   "subject": "3rd Grade Newsletter: December 4, 2026"
+  },
+  {
+   "id": "sp-1204",
+   "stream": "specialists",
+   "date": "2026-12-04",
+   "subject": "Lower School Specialists Newsletter: December 4, 2026"
   }
  ],
  "topics": [
@@ -1519,7 +1537,7 @@
    "kind": "event",
    "audience": "all",
    "title": "Winter Celebration",
-   "summary": "A school tradition on Fri Dec 18, 10:00–11:30, in the SFFS Gym, with music and dance performances by students from every grade (7th grade only if in Jazz Band or World Band). Parents and guardians only, to stay within the gym's capacity. Early dismissal at 11:30: Every family must fill in the special dismissal form, including for students who self-dismiss. Lower School: Pick up from the classroom and check out with the teacher. Middle School: Meet your child in their morning meeting space (5th and 6th grade on the 3rd floor, 7th and 8th on the 2nd floor). Carpool runs 11:30–12:15. ED/A3 runs as usual, but there is no ChoiceLunch, so send lunch. Students wear a solid white top (no logos or graphics) and black or dark pants or a skirt. The performance will be shared via Circle Back in January.",
+   "summary": "A school tradition on Fri Dec 18, 10:00–11:30, in the SFFS Gym, with music and dance performances by students from every grade (7th grade only if in Jazz Band or World Band). In the Lower School, Kindergarten, 3rd and 4th grade sing and play; 1st and 2nd grade perform dances from dance class. There is a school-only preview on Thu Dec 17 (no special attire that day). Parents and guardians only, to stay within the gym's capacity. Early dismissal at 11:30: Every family must fill in the special dismissal form, including for students who self-dismiss. Lower School: Pick up from the classroom and check out with the teacher. Middle School: Meet your child in their morning meeting space (5th and 6th grade on the 3rd floor, 7th and 8th on the 2nd floor). Carpool runs 11:30–12:15. ED/A3 runs as usual, but there is no ChoiceLunch, so send lunch. Students wear a solid white top (no logos or graphics) and black or dark pants or a skirt. The performance will be shared via Circle Back in January.",
    "when": {
     "date": "2026-12-18",
     "start_time": "10:00",
@@ -1549,6 +1567,11 @@
      "source": "sc-1204",
      "date": "2026-12-04",
      "note": "Time set (10:00–11:30), dismissal form required, pickup places and carpool times added; no ChoiceLunch. Attire now dark pants or a skirt."
+    },
+    {
+     "source": "sp-1204",
+     "date": "2026-12-04",
+     "note": "Lower School lineup added (K, 3rd, 4th music; 1st, 2nd dance); school-only preview Thu Dec 17."
     }
    ]
   },
@@ -3592,8 +3615,8 @@
    "audience": [
     "1"
    ],
-   "title": "Literacy (Fundations): CVC words, sight words, then digraphs",
-   "summary": "Students are reading and spelling consonant-vowel-consonant words and sentences and learning more high-frequency words. Next: Consonant digraphs such as sh, th, ch and wh, which make one sound and get one tap (\"shop\" has three taps).",
+   "title": "Literacy (Fundations): Unit 4, bonus letters",
+   "summary": "Fundations Unit 4 began the week of Dec 1 with one of the first spelling rules, the Bonus Letter Rule: When a one-syllable word ends in f, l, s and sometimes z, the final letter is doubled (stuff, hill, bell, miss, buzz). Students also learn the sound of \"all\" (ball, tall, wall) and how a bonus letter changes the vowel sound (can versus call).",
    "updates": [
     {
      "source": "t1-0925",
@@ -3604,6 +3627,11 @@
      "source": "t1-1023",
      "date": "2026-10-23",
      "note": "CVC words and sentences; digraphs next."
+    },
+    {
+     "source": "t1-1204",
+     "date": "2026-12-04",
+     "note": "Unit 4 started: The Bonus Letter Rule and the sound of \"all\"."
     }
    ]
   },
@@ -3637,6 +3665,24 @@
    ]
   },
   {
+   "id": "c1-learning-recology-gardening",
+   "kind": "classroom",
+   "section": "learning",
+   "subject": "Social studies and science",
+   "audience": [
+    "1"
+   ],
+   "title": "Recology study, then a gardening unit",
+   "summary": "The Recology study covers the 3 R's (reduce, reuse, recycle), where garbage goes after it is thrown away, and the people who care for the school and the city. After a visit from San Francisco's Recology team on sorting waste, the class will audit its own landfill waste and make a collaborative art piece from reused materials. Next comes a science unit on gardening, begun with the field trip to Garden for the Environment: Compost and a classroom worm bin, then seeds, plant parts, life cycles, pollinators and the people who grow our food. Students will grow vegetable seedlings in class and later transplant them into the school garden. Guiding questions: How do plants grow and change? Where does our food come from? How do our food choices impact our planet and community?",
+   "updates": [
+    {
+     "source": "t1-1204",
+     "date": "2026-12-04",
+     "note": "Sent."
+    }
+   ]
+  },
+  {
    "id": "c1-ask-your-child",
    "kind": "classroom",
    "section": "ask",
@@ -3646,16 +3692,15 @@
    "title": "Questions to ask your 1st grader",
    "summary": "Conversation starters from the 1st grade teachers. Some children recite their whole day unprompted; most need a nudge.",
    "items": [
-    "Where do you start the lowercase letters t, b and f?",
-    "What sight words (trick words) have you learned so far? Can you spell them?",
-    "What is a song or game you learned in class that you can teach me?",
-    "With whom do you like to play at recess?",
-    "What was your classroom job this week?",
+    "What is a bonus letter? When do you use them in a word?",
+    "What was your favorite part about GrandFriends Day?",
+    "How are you a steward of our first grade community?",
     "Who was the Star of the Week? What did you learn about them?",
-    "Have you learned any new songs in Music?",
-    "Can you skip count by 5s? By 10s?",
-    "What is the Peace Table?",
-    "Have you ever solved a problem at the Peace Table?"
+    "How do you connect with the Star of the Week?",
+    "How many days have we been in school? How many more until 100?",
+    "Can you skip count by 5s? Or 10s?",
+    "What have you learned about sorting trash, and what surprised you about where our garbage goes?",
+    "What is the calendar grid observation for this month?"
    ],
    "updates": [
     {
@@ -3667,6 +3712,11 @@
      "source": "t1-1023",
      "date": "2026-10-23",
      "note": "New set, shown above."
+    },
+    {
+     "source": "t1-1204",
+     "date": "2026-12-04",
+     "note": "New set, shown above; it replaces the October questions."
     }
    ]
   },
@@ -3760,8 +3810,8 @@
    "audience": [
     "3"
    ],
-   "title": "Math: Introduction to multiplication",
-   "summary": "Multiplication through real-world contexts such as grocery stores, postage stamps, tiled patios and baker's trays, to see grouping and repeated addition. Conceptual understanding and efficient grouping come before formal notation. The year also covers division, fractions and geometry.",
+   "title": "Math: Muffles' Truffles, multiplication and division with the array",
+   "summary": "A new unit, Muffles' Truffles, uses a truffle shop to explore multiplication and division with arrays: Packing boxes of ten and counting leftovers (place value and division), building one-layer box blueprints to see the distributive, associative and commutative properties, and finally labelling and pricing wrapped boxes with open arrays. The year also covers division, fractions and geometry.",
    "updates": [
     {
      "source": "t3-0820",
@@ -3772,6 +3822,11 @@
      "source": "t3-1021",
      "date": "2026-10-21",
      "note": "New unit: Multiplication."
+    },
+    {
+     "source": "t3-1204",
+     "date": "2026-12-04",
+     "note": "New unit: Muffles' Truffles, multiplication and division with the array."
     }
    ]
   },
@@ -3805,6 +3860,72 @@
      "source": "t3-1021",
      "date": "2026-10-21",
      "note": "Projects complete and on display."
+    }
+   ]
+  },
+  {
+   "id": "c3-learning-nonfiction",
+   "kind": "classroom",
+   "section": "learning",
+   "subject": "Reading and writing",
+   "audience": [
+    "3"
+   ],
+   "title": "Reading and writing: Nonfiction and informational texts",
+   "summary": "Personal narratives are published and were shared across the grade. Reading and writing now turn to nonfiction: Students learn how text features (headlines, subheadings, captions) help gather information, and brainstorm topics they are experts in for their own informational texts. At home, share nonfiction with your child and ask what they learn from the text features in magazines, newspapers and signs.",
+   "updates": [
+    {
+     "source": "t3-1204",
+     "date": "2026-12-04",
+     "note": "New unit; personal narratives published."
+    }
+   ]
+  },
+  {
+   "id": "c3-learning-science",
+   "kind": "classroom",
+   "section": "learning",
+   "subject": "Science",
+   "audience": [
+    "3"
+   ],
+   "title": "Science: Invisible Forces",
+   "summary": "A new unit on the forces all around us: Balanced and unbalanced forces, the pushes and pulls in bridge structures, friction and motion, and magnets and how magnetic forces help in everyday life. Ask your child what they are learning and look for examples of forces together.",
+   "updates": [
+    {
+     "source": "t3-1204",
+     "date": "2026-12-04",
+     "note": "Unit started."
+    }
+   ]
+  },
+  {
+   "id": "c3-ask-your-child",
+   "kind": "classroom",
+   "section": "ask",
+   "audience": [
+    "3"
+   ],
+   "title": "Questions to ask your 3rd grader",
+   "summary": "Conversation starters from the 3rd grade teachers. Some children recite their whole day unprompted; most need a nudge.",
+   "items": [
+    "Are you performing at the Winter Celebration? What have you been working on?",
+    "How do you begin music class? How do you begin art class?",
+    "What is your job this week? What do you predict your job will be next week?",
+    "Where was your Meeting for Worship this week?",
+    "Do you remember your 7th grade buddy's name? Tell me something about them!",
+    "Tell me about the shoe drive coming up!",
+    "Who was Star of the Week? What did you learn about them?",
+    "What is the 1:1:1 rule in spelling?",
+    "What is your new writing unit about? What are some of your nonfiction writing ideas?",
+    "What have you been doing in math?",
+    "How does a reader read nonfiction differently than fiction?"
+   ],
+   "updates": [
+    {
+     "source": "t3-1204",
+     "date": "2026-12-04",
+     "note": "Sent."
     }
    ]
   },
@@ -3994,12 +4115,17 @@
    "subject": "PE",
    "audience": "lower",
    "title": "Physical Education with Marisa",
-   "summary": "September built rapport, routines and norms: A jog and dynamic warm-up to start, tag games old and new for locomotor skills, and team-building. 4th graders now have PE in the gym. Contact mhatcher@sffriendsschool.org.",
+   "summary": "K–3: After name games, safety routines and community building, classes have worked on locomotor skills (hop, skip, grapevine, backpedal), ball skills (rolling, catching, tossing, bouncing) and scooter games. Next: Circuits and obstacle courses for strength, balance and endurance, then an introduction to sports (soccer, basketball, dodgeball variations, kickball, 4 square, jump rope). 4th grade: Building strength and stamina and talking about mind and body as athletes; Broomball just ended and basketball (rules, skills, shooting form) is next. Reminders: Comfortable clothes, closed-toe athletic shoes (Crocs are not PE shoes), and a labelled water bottle. Questions about 4th grade PE go to ccarbajal@sffriendsschool.org.",
    "updates": [
     {
      "source": "sp-0925",
      "date": "2026-09-25",
      "note": "Welcome back and what September looked like."
+    },
+    {
+     "source": "sp-1204",
+     "date": "2026-12-04",
+     "note": "K–3 skills and games so far, sports next; 4th grade moves from Broomball to basketball. PE clothes and shoe reminders."
     }
    ]
   },
@@ -4010,12 +4136,31 @@
    "subject": "Music",
    "audience": "lower",
    "title": "Music with Jane",
-   "summary": "The year opens with \"We're Going to Be Friends\", sung with Kindergarten, 4th and 8th grade buddies at Meeting for Worship. Community singing is this year's thread: Matching pitch, singing with expression, and being part of an ensemble from classroom to grade to whole school. Families are encouraged to sing or listen to music together.",
+   "summary": "Community singing is this year's thread. Now, by grade: Kindergarten sings \"This Little Light of Mine\" for the Winter Celebration (lyrics link to practise at home); 1st grade plays singing games that build confidence to sing alone; 2nd grade works on steady beat and rhythm before reading quarter and eighth notes, and on singing with poise; 3rd grade reads and writes standard notation, studies how ensembles play together, and will sing \"The Water Is Wide\" at the Winter Celebration (score and lyrics linked); 4th grade performs the Chinese New Year song \"Gong Xi\" with voices, pitched percussion and movement.",
    "updates": [
     {
      "source": "sp-0925",
      "date": "2026-09-25",
      "note": "First newsletter of the year."
+    },
+    {
+     "source": "sp-1204",
+     "date": "2026-12-04",
+     "note": "Winter Celebration pieces by grade, with practice links for Kindergarten and 3rd grade."
+    }
+   ],
+   "links": [
+    {
+     "label": "Kindergarten: \"This Little Light of Mine\" lyrics",
+     "url": "https://docs.google.com/presentation/d/1a2tGqFzi2GT4d07_bGLNS2jmhSjx7KbbiGdncb4vxik/edit#slide=id.p"
+    },
+    {
+     "label": "3rd grade: \"The Water Is Wide\" vocal score",
+     "url": "https://drive.google.com/file/d/1kgH_gn2mVps2KRORoKyRf4v0bDKr_gXt/view?usp=sharing"
+    },
+    {
+     "label": "3rd grade: \"The Water Is Wide\" lyrics",
+     "url": "https://docs.google.com/presentation/d/1gWLVa0gcduEpM7S55gNiViqgD2nJDStKPLNGm8C6q3k/edit?slide=id.h2aa65c9c9a264bc3_0_10#slide=id.h2aa65c9c9a264bc3_0_10"
     }
    ]
   },
@@ -4026,12 +4171,33 @@
    "subject": "Art",
    "audience": "lower",
    "title": "Art with Yara",
-   "summary": "Two studio agreements: Art Can Be Anything, and Mistakes Are Magic. Every class starts with five to ten minutes in a sketchbook. By grade: Kindergarten starts with a single dot and Yayoi Kusama; 1st grade makes recycled-material self portraits; 2nd grade studies Faith Ringgold and makes a paper story quilt about a social issue; 3rd grade studies symbols and logos before designing a personal symbol; 4th grade finishes a collaborative community collage, then an individual cultural-identity collage.",
+   "summary": "Two studio agreements: Art Can Be Anything, and Mistakes Are Magic. Every class starts with five to ten minutes in a sketchbook. Now, by grade: Kindergarten made Yayoi Kusama-style \"Infinity Nets\" in tints and shades and is sculpting paper mâché flowers to paint; 1st grade studied Cubism and Picasso and built cardboard Cubist faces as part of recycled art; 2nd grade studies Chakaia Booker and is making sculptures from recycled materials, to be painted in one colour; 3rd grade made felt collages inspired by Takashi Murakami's flowers, on display outside the 3rd grade classrooms with their personal symbols; 4th grade made Mexican amate bark-style paintings, on display outside the 4th grade classrooms.",
    "updates": [
     {
      "source": "sp-0925",
      "date": "2026-09-25",
      "note": "New Lower School art specialist, new studio."
+    },
+    {
+     "source": "sp-1204",
+     "date": "2026-12-04",
+     "note": "New projects for every grade; 3rd and 4th grade work is on display."
+    }
+   ]
+  },
+  {
+   "id": "sp-spanish",
+   "kind": "classroom",
+   "section": "specialists",
+   "subject": "Spanish",
+   "audience": "lower",
+   "title": "Spanish with Camilo",
+   "summary": "First-semester highlights: Kindergarten learns through games, songs and art (activities, foods, family members); 1st grade writes in new Spanish notebooks (numbers, months, days, foods, describing family); 2nd grade is preparing for its first \"Show What You Know\" assessment; 3rd grade studied the history of tacos in the Mission and ordered in Spanish at a taco truck; 4th grade did the same with empanadas. 3rd and 4th graders also made guacamole and salsa, and every grade learned about Día de los Muertos and built a school-wide ofrenda. Next: \"Show What You Know\" assessments for 3rd and 4th grade.",
+   "updates": [
+    {
+     "source": "sp-1204",
+     "date": "2026-12-04",
+     "note": "First newsletter from Spanish this year."
     }
    ]
   },
@@ -4514,10 +4680,10 @@
    "kind": "event",
    "audience": "all",
    "title": "Shoe drive for children in Guatemala",
-   "summary": "The annual shoe drive with Walk to Change, an organization started by an SFFS alum from the school's first graduating class, gets proper footwear to children in rural Guatemala so they can walk to school safely. Bring new or gently used shoes of any size (athletic shoes, sandals, all welcome), each pair tied or taped together, to the carpool lane or walker entrances during drop-off on Fri Dec 11.",
+   "summary": "The annual shoe drive with Walk to Change, an organization started by an SFFS alum from the school's first graduating class, gets proper footwear to children in rural Guatemala so they can walk to school safely. Bring new or gently used shoes of any size (athletic shoes, sandals, all welcome), each pair tied or taped together, to the carpool lane or walker entrances during drop-off (7:30–8:30) on Fri Dec 11. The 3rd graders are leading the drive this year; ask a 3rd grader for details.",
    "when": {
     "date": "2026-12-11",
-    "start_time": "08:00",
+    "start_time": "07:30",
     "end_time": "08:30",
     "location": "Carpool lane and walker entrances"
    },
@@ -4533,6 +4699,11 @@
      "source": "cb-1203",
      "date": "2026-12-03",
      "note": "Announced."
+    },
+    {
+     "source": "t3-1204",
+     "date": "2026-12-04",
+     "note": "Led by the 3rd grade; drop-off window given as 7:30–8:30."
     }
    ]
   },
