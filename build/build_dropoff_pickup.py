@@ -119,13 +119,8 @@ MAP = r"""
     <path class="route" d="M282,0 V250"/>
     <path class="route" d="M74,40 H282"/>
     <g class="arrow"><path d="M222,40 l-9,-6 v12z"/><path d="M282,116 l-6,-9 h12z"/><path d="M282,236 l-6,-9 h12z"/></g>
-    <!-- All three cars in each scene, one every 3.5s (morning) or 4s (afternoon), so each has the loading island to itself (Ahin, 2026-11-12). -->
-    <g class="car" data-model="mini"><use href="#car-mini"/>
-      <animateMotion dur="10.5s" begin="-3.5s" repeatCount="indefinite" rotate="auto" calcMode="linear" path="M74,40 H282 V262" keyPoints="0;0.763;0.763;1" keyTimes="0;0.4286;0.7143;1"/></g>
-    <g class="car" data-model="bronco"><use href="#car-bronco"/>
-      <animateMotion dur="10.5s" repeatCount="indefinite" rotate="auto" calcMode="linear" path="M282,-12 V262" keyPoints="0;0.628;0.628;1" keyTimes="0;0.4286;0.7143;1"/></g>
-    <g class="car" data-model="mustang"><use href="#car-mustang"/>
-      <animateMotion dur="10.5s" begin="-7s" repeatCount="indefinite" rotate="auto" calcMode="linear" path="M282,-12 V262" keyPoints="0;0.628;0.628;1" keyTimes="0;0.4286;0.7143;1"/></g>
+    <!-- The three cars, timed by morning_cars() below: one every 4s in the order Mini, Bronco, convertible, all at one speed, so each has the loading island to itself and none drives into another (Ahin, 2026-11-12; retimed 2026-12-05). -->
+{{MORNING_CARS}}
     <g class="pin"><circle cx="301" cy="30" r="8.5"/><text x="301" y="34">1</text></g>
     <g class="pin"><circle cx="301" cy="72" r="8.5"/><text x="301" y="76">2</text></g>
     <g class="pin"><circle cx="301" cy="160" r="8.5"/><text x="301" y="164">3</text></g>
@@ -152,6 +147,51 @@ MAP = r"""
 
 </svg>
 """
+
+
+def morning_cars():
+    """The morning cars' <animateMotion>s, worked out from one speed so they can't collide.
+
+    Every car drives at SPEED, waits DWELL at the island (Valencia y=160) and leaves down Valencia;
+    they reach the island ARRIVE_EVERY seconds apart, so the next car pulls up only after the one
+    ahead has moved off, (ARRIVE_EVERY - DWELL) x SPEED units clear. The Mini's way in along Duboce
+    is longer, so the two Valencia cars wait out of sight above the map first (y=-16) and every car
+    waits out of sight below it at the end (y=268), and all three arrive at the same point in their loop.
+    tests/dropoff_pickup_check.py checks that no two cars ever overlap.
+    """
+    SPEED, DWELL, ARRIVE_EVERY, STOP_Y = 50, 3.0, 4.0, 160      # map units per second, seconds, seconds
+    routes = {"valencia": [(282, -16), (282, 268)], "duboce": [(74, 40), (282, 40), (282, 268)]}
+
+    def length(pts):
+        return sum(abs(x2 - x1) + abs(y2 - y1) for (x1, y1), (x2, y2) in zip(pts, pts[1:]))
+
+    def to_stop(pts):   # distance along the route to the island
+        return length(pts) - (pts[-1][1] - STOP_Y)
+
+    leave = (routes["valencia"][-1][1] - STOP_Y) / SPEED
+    arrive = max(to_stop(r) for r in routes.values()) / SPEED
+    period = 3 * ARRIVE_EVERY
+    assert arrive + DWELL + leave <= period, "the cars' loop is longer than the period"
+    fmt = lambda xs: ";".join(f"{x:.4f}".rstrip("0").rstrip(".") for x in xs)
+    out = []
+    # In the order they reach the island: the blue Bronco always right behind the Mini (Ahin, 2026-12-05).
+    for i, (model, route) in enumerate((("mini", "duboce"), ("bronco", "valencia"), ("mustang", "valencia"))):
+        pts = routes[route]
+        stop = to_stop(pts) / length(pts)
+        start = arrive - to_stop(pts) / SPEED                     # waits out of sight until then
+        times = [0, start, arrive, arrive + DWELL, arrive + DWELL + leave, period]
+        points = [0, 0, stop, stop, 1, 1]
+        if start == 0:
+            times, points = times[1:], points[1:]
+        path = "M" + " L".join(f"{x},{y}" for x, y in pts)
+        begin = f' begin="-{period - i * ARRIVE_EVERY:g}s"' if i else ""   # a negative begin, so no car waits at the map's corner before it starts
+        out.append(f'    <g class="car" data-model="{model}"><use href="#car-{model}"/>\n'
+                   f'      <animateMotion dur="{period:g}s"{begin} repeatCount="indefinite" rotate="auto" calcMode="linear" '
+                   f'path="{path}" keyPoints="{fmt(points)}" keyTimes="{fmt(t / period for t in times)}"/></g>')
+    return "\n".join(out)
+
+
+MAP = MAP.replace("{{MORNING_CARS}}", morning_cars())
 
 PAGE = r"""<!DOCTYPE html>
 <html lang="en">
