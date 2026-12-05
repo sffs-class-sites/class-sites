@@ -10,6 +10,9 @@
    shared/school-hours/data.json with ?class= flagged; buttons at least 44px; no horizontal scroll;
    outbound links open a new tab.
 3. The time-of-day default (morning before 11 a.m. Pacific) and the translation notice.
+4. The cars never touch: each scene's animation is stepped through one whole loop (every 0.05s) and
+   no two cars' outlines come closer than CAR_GAP map units, and they reach the loading island in the
+   order Mini, Bronco, convertible: the blue Bronco is always right behind the Mini (Ahin, 2026-12-05).
 
 Usage: python3 tests/dropoff_pickup_check.py   (expects _site built)
 """
@@ -32,6 +35,33 @@ BASE = "http://127.0.0.1:8741/shared/dropoff-pickup/"
 FRAMES = [("desktop-page", 1154, 1080), ("tablet", 700, 672), ("phone-page", 352, 329), ("phone-card", 352, 235), ("phone-narrow", 315, 210)]
 LINK = re.compile(r"\[([^\]]+)\]\(https://[^)\s]+\)")
 failures = []
+CAR_GAP = 4   # map units (the map is 360 wide; a car is about 26 long)
+
+# Steps one mode's animation through a whole loop and returns the closest two cars come (map units, <0 = overlap).
+CARS = """(mode) => {
+  const svg = document.getElementById('map');
+  ['morning', 'afternoon'].forEach(k => document.getElementById('m-' + k).hidden = k !== mode);
+  svg.pauseAnimations();
+  const cars = [...document.querySelectorAll('#m-' + mode + ' .car')];
+  const dur = parseFloat(cars[0].querySelector('animateMotion').getAttribute('dur'));
+  const inv = svg.getCTM().inverse();
+  let worst = {gap: 1e9};
+  const was = cars.map(() => true), arrive = {};
+  for (let i = 0; i <= dur * 20; i++) {
+    const t = 60 + i / 20; svg.setCurrentTime(t);
+    cars.forEach((c, k) => { const m = inv.multiply(c.getCTM()), at = Math.abs(m.e - 282) < 1 && Math.abs(m.f - 160) < 1;
+      if (at && !was[k] && i) arrive[c.dataset.model] = t - 60; was[k] = at; });
+    const bb = cars.map(c => { const b = c.getBBox(), m = inv.multiply(c.getCTM());
+      const pts = [[b.x, b.y], [b.x + b.width, b.y], [b.x, b.y + b.height], [b.x + b.width, b.y + b.height]].map(([x, y]) => [m.a * x + m.c * y + m.e, m.b * x + m.d * y + m.f]);
+      const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]); return [Math.min(...xs), Math.min(...ys), Math.max(...xs), Math.max(...ys)]; });
+    for (let a = 0; a < cars.length; a++) for (let b = a + 1; b < cars.length; b++) {
+      const A = bb[a], B = bb[b], gap = Math.max(B[0] - A[2], A[0] - B[2], B[1] - A[3], A[1] - B[3]);
+      if (gap < worst.gap) worst = {gap: Math.round(gap * 10) / 10, t: Math.round((t - 60) * 100) / 100, pair: cars[a].dataset.model + '/' + cars[b].dataset.model};
+    }
+  }
+  const order = Object.keys(arrive).sort((a, b) => arrive[a] - arrive[b]);
+  return Object.assign(worst, {order});
+}"""
 
 
 def check(cond, msg):
@@ -158,6 +188,17 @@ def embed_checks(p, d):
         st = page.evaluate(STATE)
         check(st["mode"] == want and st["full_hidden"], f"{iso}: opens on {want}; no Full page link outside a frame")
         ctx.close()
+    print("[cars never touch]")
+    ctx = b.new_context(viewport={"width": 1000, "height": 900})
+    page = ctx.new_page()
+    page.goto(BASE)
+    page.locator("#steps li").first.wait_for(timeout=8000)
+    for mode in ("morning", "afternoon"):
+        w = page.evaluate(CARS, mode)
+        check(w["gap"] >= CAR_GAP, f"{mode}: over one loop no two cars come closer than {CAR_GAP} units (closest {w['gap']}, {w['pair']} at {w['t']}s)")
+        o = w["order"]
+        check(len(o) == 3 and o[(o.index("mini") + 1) % 3] == "bronco", f"{mode}: the Bronco reaches the island right after the Mini ({' -> '.join(o)}, looping)")
+    ctx.close()
     print("[translation notice]")
     from lang_check import check_lang
     check_lang(b, BASE, check)
