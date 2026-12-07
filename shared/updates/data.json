@@ -9,7 +9,7 @@
   "last_day": "2027-06-09",
   "end_year": 2027
  },
- "built_through": "2026-12-04",
+ "built_through": "2026-12-07",
  "log": {
   "note": "Full text of every email lives in Google Docs in the bot's Drive, one document per stream per school year. Each email is a dated heading; the pipeline fills doc_url and the per-source anchor once the documents exist.",
   "docs": {
@@ -692,6 +692,12 @@
    "stream": "specialists",
    "date": "2026-12-04",
    "subject": "Lower School Specialists Newsletter: December 4, 2026"
+  },
+  {
+   "id": "sc-1207",
+   "stream": "school",
+   "date": "2026-12-07",
+   "subject": "[Friends] Teacher & Staff Winter Gift now open for contributions"
   }
  ],
  "topics": [
@@ -4739,7 +4745,7 @@
    "kind": "deadline",
    "audience": "all",
    "title": "Winter gift for teachers and staff",
-   "summary": "Parent volunteers are collecting a community gift from Friends families, given to every school employee as gift cards. Contribute online by Tue Dec 15; the FAQ has the details.",
+   "summary": "Now open: Parent volunteers are collecting one community gift from Friends families, pooled and split among every school employee, not only teachers. They suggest giving about what you would spend on a holiday gift for your child's teachers. Contribute online by Tue Dec 15; the FAQ has the details.",
    "deadline": {
     "date": "2026-12-15",
     "what": "Contribute to the winter gift"
@@ -4748,7 +4754,7 @@
    "links": [
     {
      "label": "Contribute",
-     "url": "https://my.cheddarup.com/c/friends-winter-gift-2026"
+     "url": "https://friends-winter-gift-2026.cheddarup.com"
     },
     {
      "label": "Gift collection FAQ",
@@ -4760,6 +4766,11 @@
      "source": "cb-1203",
      "date": "2026-12-03",
      "note": "Announced; collection closes Dec 15."
+    },
+    {
+     "source": "sc-1207",
+     "date": "2026-12-07",
+     "note": "Collection now open; suggested amount added."
     }
    ]
   },
