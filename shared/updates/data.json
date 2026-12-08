@@ -9,7 +9,7 @@
   "last_day": "2027-06-09",
   "end_year": 2027
  },
- "built_through": "2026-12-07",
+ "built_through": "2026-12-08",
  "log": {
   "note": "Full text of every email lives in Google Docs in the bot's Drive, one document per stream per school year. Each email is a dated heading; the pipeline fills doc_url and the per-source anchor once the documents exist.",
   "docs": {
@@ -698,6 +698,12 @@
    "stream": "school",
    "date": "2026-12-07",
    "subject": "[Friends] Teacher & Staff Winter Gift now open for contributions"
+  },
+  {
+   "id": "t3-1208",
+   "stream": "teachers-3",
+   "date": "2026-12-08",
+   "subject": "Update from Andrea: Winter Leave and Class Coverage"
   }
  ],
  "topics": [
@@ -4796,6 +4802,26 @@
     {
      "source": "cb-1203",
      "date": "2026-12-03",
+     "note": "Announced."
+    }
+   ]
+  },
+  {
+   "id": "g3-teacher-leave-andrea-2027",
+   "kind": "notice",
+   "audience": [
+    "3"
+   ],
+   "title": "3rd grade: Andrea on leave Jan 4 to Feb 22",
+   "summary": "Andrea will be on leave from Jan 4, when school returns from winter break, until Feb 22, after midwinter break. Sara Anderson leads the class while she is away, with Nathaniel Catunao (two years as a 4th grade associate teacher at SFFS) assisting; Stefani keeps supporting the class. Andrea is reachable by email from Jan 19, keeps planning curriculum with the 3rd grade team, and writes the progress reports.",
+   "when": {
+    "date": "2027-01-04",
+    "end": "2027-02-22"
+   },
+   "updates": [
+    {
+     "source": "t3-1208",
+     "date": "2026-12-08",
      "note": "Announced."
     }
    ]
