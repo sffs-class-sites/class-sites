@@ -710,6 +710,12 @@
    "stream": "teachers-3",
    "date": "2026-12-10",
    "subject": "shoe drive tomorrow!"
+  },
+  {
+   "id": "cb-1210",
+   "stream": "circle-back",
+   "date": "2026-12-10",
+   "subject": "SFFS Circle Back: December 10, 2026"
   }
  ],
  "topics": [
@@ -1738,7 +1744,7 @@
    "kind": "notice",
    "audience": "all",
    "title": "Annual Fund",
-   "summary": "Goal $1.2M. Every trustee and administrative leader has given, plus a third of faculty and staff. A class volunteer will be in touch. The school asks for a gift or pledge by Thu Dec 31. Latest: 35% of families, almost $550,000 raised (Nov 19).",
+   "summary": "Goal $1.2M. Every trustee and administrative leader has given, plus a third of faculty and staff. A class volunteer will be in touch. The school asks for a gift or pledge by Thu Dec 31. Latest: More than half of families, over $600,000 raised (Dec 10).",
    "action": "Make a gift",
    "links": [
     {
@@ -1781,6 +1787,11 @@
      "source": "cb-1119",
      "date": "2026-11-19",
      "note": "35% of families; almost $550,000. Gift or pledge by Dec 31."
+    },
+    {
+     "source": "cb-1210",
+     "date": "2026-12-10",
+     "note": "More than half of families; over $600,000."
     }
    ],
    "pin": true
@@ -2675,7 +2686,7 @@
    "kind": "notice",
    "audience": "middle",
    "title": "Middle School athletics: Volleyball and cross country",
-   "summary": "Circle Back lists each week's games. SFAL volleyball playoffs ran to Fri Nov 13, and basketball season began Mon Nov 16. No games this week; basketball games begin Thu Dec 10. The full schedule is in the Family Portal's athletics calendar.",
+   "summary": "Circle Back lists each week's games. SFAL volleyball playoffs ran to Fri Nov 13, and basketball season began Mon Nov 16. Basketball games are under way: 6th, 7th and 8th grade teams play Thu Dec 10, Fri Dec 11 and Mon Dec 14. The full schedule is in the Family Portal's athletics calendar.",
    "when": {
     "date": "2026-11-06",
     "end": "2026-12-10",
@@ -2712,6 +2723,11 @@
      "source": "cb-1203",
      "date": "2026-12-03",
      "note": "Basketball games begin Thu Dec 10."
+    },
+    {
+     "source": "cb-1210",
+     "date": "2026-12-10",
+     "note": "Basketball games listed for Dec 10, 11 and 14."
     }
    ]
   },
@@ -4833,6 +4849,101 @@
     {
      "source": "t3-1208",
      "date": "2026-12-08",
+     "note": "Announced."
+    }
+   ]
+  },
+  {
+   "id": "ms-parent-ed-talking-about-sex-2027-01-05",
+   "kind": "event",
+   "audience": "middle",
+   "title": "MS Parent Ed Night: How to talk with your children about sex",
+   "summary": "As Middle School Puberty Ed and Sex Ed begin, a Zoom discussion for parents on talking with your children about sex: Tips, best practices and time for questions. Please RSVP.",
+   "when": {
+    "date": "2027-01-05",
+    "start_time": "19:00",
+    "end_time": "20:00",
+    "location": "Zoom"
+   },
+   "action": "RSVP",
+   "links": [
+    {
+     "label": "RSVP",
+     "url": "https://docs.google.com/forms/d/e/1FAIpQLSchead59s6fDYXwgj61_HTLTStfV3oF-8R0gQq2dZo9vZ4hsg/viewform"
+    },
+    {
+     "label": "Zoom link",
+     "url": "https://sffriendsschool-org.zoom.us/j/85035959833"
+    }
+   ],
+   "updates": [
+    {
+     "source": "cb-1210",
+     "date": "2026-12-10",
+     "note": "Announced, with RSVP form."
+    }
+   ]
+  },
+  {
+   "id": "community-mfw-2027-01-06",
+   "kind": "event",
+   "audience": "all",
+   "title": "Coffee Under the Awning + Community Meeting for Worship",
+   "summary": "Coffee under the awning from 8:15, then Community Meeting for Worship 8:45–9:15 in the Meeting Room.",
+   "when": {
+    "date": "2027-01-06",
+    "start_time": "08:15",
+    "end_time": "09:15",
+    "location": "Meeting Room"
+   },
+   "updates": [
+    {
+     "source": "cb-1210",
+     "date": "2026-12-10",
+     "note": "Announced."
+    }
+   ]
+  },
+  {
+   "id": "stay-over-holiday-party-2026-12-23",
+   "kind": "volunteer",
+   "audience": "all",
+   "title": "Holiday party at the Stay Over Program",
+   "summary": "Help put on a holiday party for current and former families of the SFUSD Stay Over Program on Wed Dec 23 at Downtown High School: Holiday food, crafts and games. Volunteer for a shift (various times) or contribute supplies through the sign-up. Questions to friendsatsop@gmail.com.",
+   "when": {
+    "date": "2026-12-23",
+    "location": "Downtown High School"
+   },
+   "action": "Sign up",
+   "links": [
+    {
+     "label": "Volunteer or contribute",
+     "url": "https://www.signupgenius.com/go/5080E4AABAA2BA5FE3-68210366-2026#/"
+    }
+   ],
+   "updates": [
+    {
+     "source": "cb-1210",
+     "date": "2026-12-10",
+     "note": "Announced."
+    }
+   ]
+  },
+  {
+   "id": "mlk-march-2027",
+   "kind": "event",
+   "audience": "all",
+   "title": "Join SFFS at the MLK March",
+   "summary": "Families, students, staff and friends march together in the annual Martin Luther King Jr. March on Mon Jan 18 (no school). Meet at 10:45 on King Street by the Caltrain station (exact meeting point in the email) for a group photo and signs (or bring your own); the march leaves from the Caltrain station shortly after 11:00 and runs about 1.5 miles to Yerba Buena Center. Wear SFFS gear so you can find each other. For the organiser's contact details, see the email.",
+   "when": {
+    "date": "2027-01-18",
+    "start_time": "10:45",
+    "location": "King Street, by the Caltrain station"
+   },
+   "updates": [
+    {
+     "source": "cb-1210",
+     "date": "2026-12-10",
      "note": "Announced."
     }
    ]
