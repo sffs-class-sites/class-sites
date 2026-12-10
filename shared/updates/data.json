@@ -9,7 +9,7 @@
   "last_day": "2027-06-09",
   "end_year": 2027
  },
- "built_through": "2026-12-08",
+ "built_through": "2026-12-10",
  "log": {
   "note": "Full text of every email lives in Google Docs in the bot's Drive, one document per stream per school year. Each email is a dated heading; the pipeline fills doc_url and the per-source anchor once the documents exist.",
   "docs": {
@@ -704,6 +704,12 @@
    "stream": "teachers-3",
    "date": "2026-12-08",
    "subject": "Update from Andrea: Winter Leave and Class Coverage"
+  },
+  {
+   "id": "t3-1210",
+   "stream": "teachers-3",
+   "date": "2026-12-10",
+   "subject": "shoe drive tomorrow!"
   }
  ],
  "topics": [
@@ -4692,7 +4698,7 @@
    "kind": "event",
    "audience": "all",
    "title": "Shoe drive for children in Guatemala",
-   "summary": "The annual shoe drive with Walk to Change, an organization started by an SFFS alum from the school's first graduating class, gets proper footwear to children in rural Guatemala so they can walk to school safely. Bring new or gently used shoes of any size (athletic shoes, sandals, all welcome), each pair tied or taped together, to the carpool lane or walker entrances during drop-off (7:30–8:30) on Fri Dec 11. The third graders are leading the drive this year; ask a third grader for details.",
+   "summary": "The annual shoe drive with Walk to Change, an organization started by an SFFS alum from the school's first graduating class, gets proper footwear to children in rural Guatemala so they can walk to school safely. Bring new or gently used shoes of any size (athletic shoes, sandals, all welcome), each pair tied or taped together, to the carpool lane or walker entrances during drop-off (7:30–8:30) on Fri Dec 11. Forgot? Send them in with your child next week instead. The third graders are leading the drive this year; ask a third grader for details.",
    "when": {
     "date": "2026-12-11",
     "start_time": "07:30",
@@ -4716,6 +4722,11 @@
      "source": "t3-1204",
      "date": "2026-12-04",
      "note": "Led by the third grade; drop-off window given as 7:30–8:30."
+    },
+    {
+     "source": "t3-1210",
+     "date": "2026-12-10",
+     "note": "Reminder the day before; shoes can also come in with your child next week."
     }
    ]
   },
