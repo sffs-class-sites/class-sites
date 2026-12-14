@@ -119,7 +119,7 @@ def embed_checks(p, teams):
             page.wait_for_timeout(300)
             tag = f"{label} / {name}"
             check(not errors, f"{tag}: no script errors {errors or ''}")
-            st = frame.evaluate("""() => {
+            st = frame.evaluate("""() => { const VENUE = """ + json.dumps(hoops["venue"]["name"]) + """;
               const q = s => document.querySelector(s), rows = [...document.querySelectorAll('tr.ev')];
               const lead = q('#lead'), hint = q('#hint'), wrap = q('#wrap');
               const limit = hint.hidden ? innerHeight : hint.getBoundingClientRect().top;
@@ -135,7 +135,9 @@ def embed_checks(p, teams):
                       btns: [...document.querySelectorAll('.cal-btn')].length,
                       hscroll: document.documentElement.scrollWidth > innerWidth + 1 || wrap.scrollWidth > wrap.clientWidth + 1,
                       wide: [...document.querySelectorAll('td, .chip, .btn, .add, .lead')].filter(e => vis(e) && e.getBoundingClientRect().right > innerWidth + 1 && !e.closest('.row')).length,
-                      links: [...document.querySelectorAll('a[href^="http"]')].map(a => [a.target, a.rel])};
+                      links: [...document.querySelectorAll('a[href^="http"]')].map(a => [a.target, a.rel]),
+                      rsvp: [...document.querySelectorAll('#sub .rsvp a')].filter(shown).map(a => [a.textContent, a.href]),
+                      venue: [...document.querySelectorAll('a')].filter(a => shown(a) && a.textContent === VENUE).map(a => a.href)};
             }""")
             check(st["title"] == (hoops["title"] if fw > 560 else f"{hoops['team']} · {hoops['sport']}"), f"{tag}: title is the team's ({st['title']!r})")
             check(st["sub"].startswith("1st grade · Class of 2034") and (fw <= 560 or hoops["subtitle"] in st["sub"]), f"{tag}: grade line from the class model ({st['sub'][:32]!r})")
@@ -151,6 +153,9 @@ def embed_checks(p, teams):
             else:
                 check(st["next"] == [] and st["hidden"] == 0, f"{tag}: finished season shows everything, no NEXT UP")
             check(st["btns"] == len(games), f"{tag}: one add button per game ({st['btns']})")
+            check(st["rsvp"] == [[hoops["rsvp"]["label"], hoops["rsvp"]["url"]]], f"{tag}: the RSVP link shows, to the RSVP sheet ({st['rsvp']})")
+            check(st["venue"] and set(st["venue"]) == {hoops["venue"]["url"]} and len(st["venue"]) == (1 if fw <= 560 else 2),
+                  f"{tag}: '{hoops['venue']['name']}' links to the venue's map in the footer, and the subtitle where shown ({st['venue']})")
             check(st["links"] and all(t == "_blank" and "noopener" in r for t, r in st["links"]), f"{tag}: every outbound link opens a new tab with noopener")
             if name == "pre-season":
                 page.screenshot(path=str(harness / f"team-schedule-{label}.png"))
