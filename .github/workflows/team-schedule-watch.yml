@@ -1,0 +1,76 @@
+name: Team schedule watch
+
+# Tuesdays: compares each watched team's games (shared/team-schedule/teams/*.json with a "watch"
+# block) with the league's own published schedule, and emails Ahin if a game was added, removed
+# or changed, if the league moved its schedule to another sheet, or if the check could not run
+# (build/watch_team_schedule.py). A clean week sends nothing. Asked for by Ahin 2026-12-14,
+# after the league deleted the sheet the basketball schedule was first copied from.
+# Needs:
+#   secret   BOT_GMAIL_APP_PASSWORD  App Password for sfquakerbot@gmail.com (sends the email)
+#   variable UPDATES_NOTIFY_TO       who gets it (Ahin)
+# GitHub's scheduler is best-effort and has skipped runs here (email-log.yml), so three times are
+# listed on Tuesday (about 8:15am, 11:15am and 1:45pm Pacific); a run that finds a completed
+# scheduled run earlier the same day stops, so a change is emailed once. Run it by hand from the
+# Actions tab at any time. On a PR that touches the check it runs without sending.
+on:
+  schedule:
+    - cron: "17 16 * * 2"
+    - cron: "17 19 * * 2"
+    - cron: "47 21 * * 2"
+  workflow_dispatch:
+    inputs:
+      send:
+        description: "Email if something changed or the check failed"
+        type: boolean
+        default: true
+  pull_request:
+    paths:
+      - build/watch_team_schedule.py
+      - .github/workflows/team-schedule-watch.yml
+
+permissions:
+  contents: read
+  actions: read   # to see whether today's check already ran
+
+concurrency:
+  group: team-schedule-watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    env:
+      BOT_GMAIL_APP_PASSWORD: ${{ secrets.BOT_GMAIL_APP_PASSWORD }}
+      UPDATES_NOTIFY_TO: ${{ vars.UPDATES_NOTIFY_TO }}
+      GH_TOKEN: ${{ github.token }}
+      SEND: ${{ github.event_name == 'schedule' || (github.event_name == 'workflow_dispatch' && inputs.send) }}
+    steps:
+      - name: Already checked today?
+        id: done
+        if: github.event_name == 'schedule'
+        run: |
+          n=$(gh run list -R "$GITHUB_REPOSITORY" -w team-schedule-watch.yml -e schedule --created ">=$(date -u +%F)" \
+                --json databaseId,status -q "[.[] | select(.status == \"completed\" and .databaseId != $GITHUB_RUN_ID)] | length")
+          echo "Earlier scheduled runs today: $n"
+          if [ "$n" -gt 0 ]; then
+            echo "Already checked today; nothing to do." >> "$GITHUB_STEP_SUMMARY"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - uses: actions/checkout@v7
+        if: steps.done.outputs.skip != 'true'
+
+      - uses: actions/setup-python@v7   # standard library only
+        if: steps.done.outputs.skip != 'true'
+        with:
+          python-version: "3.12"
+
+      - name: Compare with the league's schedule
+        if: steps.done.outputs.skip != 'true'
+        run: |
+          if [ "$SEND" = "true" ]; then
+            python3 build/watch_team_schedule.py --send | tee -a "$GITHUB_STEP_SUMMARY"
+          else
+            python3 build/watch_team_schedule.py | tee -a "$GITHUB_STEP_SUMMARY"
+          fi
+          exit "${PIPESTATUS[0]}"

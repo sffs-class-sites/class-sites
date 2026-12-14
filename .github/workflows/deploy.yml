@@ -53,6 +53,7 @@ jobs:
           python3 tests/test_pending_emails.py
           python3 tests/test_notify_changes.py
           python3 tests/test_notify_deploy.py
+          python3 tests/test_watch_team_schedule.py
 
       - name: Build embeds
         run: |

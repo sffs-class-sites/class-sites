@@ -46,6 +46,11 @@ def load_team(path):
     issues = style.data_issues(t)
     if issues:
         raise SystemExit(f"{path.name}: after a colon, start the next word with a capital letter:\n  " + "\n  ".join(issues))
+    for k, obj in (("venue", t["venue"]), ("rsvp", t.get("rsvp") or {})):
+        if "url" in obj and not str(obj["url"]).startswith("https://"):
+            raise SystemExit(f"{path.name}: {k}.url must be an https:// link")
+    if "rsvp" in t and not (t["rsvp"].get("label") and t["rsvp"].get("url")):
+        raise SystemExit(f"{path.name}: rsvp needs a label and a url")
     if not re.fullmatch(r"\d{8}T\d{6}Z", t["dtstamp"]):
         raise SystemExit(f"{path.name}: dtstamp must look like 20261029T000000Z")
     limit = dt.date.fromisoformat(t["utc_offset_valid_until"])
@@ -69,7 +74,7 @@ def load_team(path):
         uids.add(g["uid"])
     if dates != sorted(dates):
         raise SystemExit(f"{path.name}: games must be in date order")
-    return {k: v for k, v in t.items() if not k.startswith("_")}
+    return {k: v for k, v in t.items() if not k.startswith("_") and k != "watch"}
 
 
 def load_all():
@@ -118,6 +123,8 @@ h1{font-size:1.25rem;margin:0 0 2px}
 table{width:100%;border-collapse:collapse;margin-top:6px}
 td{padding:9px 8px;border-bottom:1px solid var(--line);vertical-align:top;font-size:.9rem}
 .month-row td{background:var(--panel);font-weight:700;color:var(--accent);padding:7px 8px}
+.sub a{color:var(--accent);font-weight:600}
+.sub .rsvp{display:block;margin-top:4px}
 .date-cell,.time-cell{white-space:nowrap;font-weight:700;width:1%}
 .time-cell{font-weight:600}
 .badge{display:inline-block;font-weight:700;font-size:.72rem;line-height:1;padding:4px 7px;border-radius:999px;white-space:nowrap;margin-right:4px}
@@ -155,6 +162,8 @@ footer a{color:var(--accent);font-weight:600}
   .t-long{display:none}.t-short{display:inline}
   .sub{font-size:.78rem;margin-bottom:8px}
   .sub .more{display:none}
+  .sub .rsvp{display:inline;margin:0}
+  .sub .rsvp::before{content:" \00b7  "}   /* one line with the grade, so the next game still shows without scrolling */
   .lead{padding:8px 12px;margin-bottom:10px}
   .lead .who{margin-bottom:2px}
   .lead p{font-size:.92rem}
@@ -207,6 +216,16 @@ footer a{color:var(--accent);font-weight:600}
   function iso(d){ return d.toISOString().replace(/\.\d{3}/, ''); }
   function icsEsc(s){ return s.replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\n/g, '\\n'); }
   function enc(s){ return encodeURIComponent(s); }
+  function link(text, url){ var a = el('a', null, text); a.href = url; a.target = '_blank'; a.rel = 'noopener noreferrer'; return a; }
+  /* text with the first `name` in it made a link to url (no url, or no match: plain text) */
+  function linked(parent, text, name, url){
+    var i = url ? text.indexOf(name) : -1;
+    if (i < 0) { parent.appendChild(document.createTextNode(text)); return parent; }
+    parent.appendChild(document.createTextNode(text.slice(0, i)));
+    parent.appendChild(link(name, url));
+    parent.appendChild(document.createTextNode(text.slice(i + name.length)));
+    return parent;
+  }
 
   var wrap = document.getElementById('wrap'), body = document.getElementById('body'), lead = document.getElementById('lead');
   var search = location.search;
@@ -229,7 +248,8 @@ footer a{color:var(--accent);font-weight:600}
   var ci = SFFS.classInfo('?class=' + team.class + (tq ? '&today=' + tq[1] : ''));
   var sub = document.getElementById('sub'); sub.textContent = '';
   sub.appendChild(el('span', 'cls', ci.heading || ''));
-  sub.appendChild(el('span', 'more', (ci.heading ? ' \u00b7 ' : '') + team.subtitle));   /* hidden on phones; the venue is in the footer too */
+  sub.appendChild(linked(el('span', 'more'), (ci.heading ? ' \u00b7 ' : '') + team.subtitle, team.venue.name, team.venue.url));   /* hidden on phones; the venue is in the footer too */
+  if (team.rsvp) { var rs = el('span', 'rsvp'); rs.appendChild(link(team.rsvp.label, team.rsvp.url)); sub.appendChild(rs); }   /* its own line, phones too */
 
   /* Events: one per game, same fields and UIDs as the data. */
   var venue = team.venue.name + ', ' + team.venue.address;
@@ -344,7 +364,7 @@ footer a{color:var(--accent);font-weight:600}
 
   /* Footer: venue, map, the league's own schedule. */
   var foot = el('footer');
-  var pv = el('p', null, venue + ' \u00a0'); var map = el('a', null, 'Map \u2197'); map.href = 'https://www.google.com/maps/search/?api=1&query=' + enc(venue); map.target = '_blank'; map.rel = 'noopener noreferrer'; pv.appendChild(map); foot.appendChild(pv);
+  var pv = linked(el('p'), venue + ' \u00a0', team.venue.name, team.venue.url); var map = el('a', null, 'Map \u2197'); map.href = 'https://www.google.com/maps/search/?api=1&query=' + enc(venue); map.target = '_blank'; map.rel = 'noopener noreferrer'; pv.appendChild(map); foot.appendChild(pv);
   var ps = el('p', null, 'Source: '); var src = el('a', null, team.source.label + ' \u2197'); src.href = team.source.url; src.target = '_blank'; src.rel = 'noopener noreferrer'; ps.appendChild(src);
   ps.appendChild(document.createTextNode(' (' + team.source.tab + ' tab, as of ' + team.source.retrieved + ').')); foot.appendChild(ps);
   body.appendChild(foot);

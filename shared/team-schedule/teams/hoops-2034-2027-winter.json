@@ -17,15 +17,28 @@
   "utc_offset_valid_until": "2027-03-14",
   "timezone_note": "All games fall before DST starts on 2027-03-14, so Pacific = UTC-8. A game on or after that date needs a second offset.",
   "source": {
-    "url": "https://docs.google.com/spreadsheets/d/1yt4BqKV1B9GRYvB8HigbZp232yIL1bL7k44elidcheU/edit?gid=1029480334#gid=1029480334",
+    "url": "https://docs.google.com/spreadsheets/d/1eJbUXmhsM5DncS7QOJGAjxoA1xxEZCV4_JEC6sOIKqE/edit?gid=0#gid=0",
     "label": "Full league schedule",
-    "tab": "1st Grade Hoops",
-    "retrieved": "2026-10-29",
-    "snapshot": "teams/class-2034/hoops-2027-winter/source-team-tab.csv"
+    "tab": "2027 Master Schedule",
+    "retrieved": "2026-12-14",
+    "_note": "The league replaced its first sheet (1yt4BqKV1B9GRYvB8HigbZp232yIL1bL7k44elidcheU, tab 1st Grade Hoops, snapshot in tests/fixtures/hoops-2034-2027-winter/) with this master schedule and deleted the old one; all 8 games matched on 2026-12-14."
+  },
+  "watch": {
+    "_comment": "Read weekly by build/watch_team_schedule.py (.github/workflows/team-schedule-watch.yml). It follows the league page's schedule link, finds this team's rows and emails Ahin if any game differs from this file.",
+    "page": "https://www.ffacademy.com/",
+    "link_text": "full 2027 schedule",
+    "division": "2027 Winter — 1st Boys",
+    "team": "Super Friends",
+    "location": "St. Stephen"
+  },
+  "rsvp": {
+    "label": "Please RSVP here.",
+    "url": "https://docs.google.com/spreadsheets/d/1iEvnQCVS211quKq3yvTppE8u3iBEKuBySna9ZMVxw1Y/edit?gid=0#gid=0"
   },
   "venue": {
     "name": "St. Stephen School",
-    "address": "473 Eucalyptus Dr, San Francisco, CA 94132"
+    "address": "473 Eucalyptus Dr, San Francisco, CA 94132",
+    "url": "https://share.google/n2aLnKc2Zths2I0fR"
   },
   "games": [
     {"date": "2027-01-03", "time": "11:00", "opponent": "Alvarado Cougars", "home_away": "Away", "court": "Court 2", "uid": "2027-01-03-super-friends@sffs-1st-hoops"},
