@@ -55,10 +55,19 @@ def serve(directory, port):
     return srv
 
 
+# Corrections made to the event text since the pasted embed shipped. UIDs, DTSTAMP and times
+# never change; only these text fixes are allowed.
+#   2026-12-14: the league gives St. Stephen School as 401 Eucalyptus Dr, not 473 (Ahin).
+CORRECTIONS = [("473 Eucalyptus Dr", "401 Eucalyptus Dr")]
+
+
 def pasted_events():
-    """The VEVENT strings the live pasted embed carries (its `var ICS = [...]`)."""
+    """The VEVENT strings the live pasted embed carries (its `var ICS = [...]`), with CORRECTIONS applied."""
     m = re.search(r"var ICS = (\[.*?\]);\n", PASTED.read_text(), re.S)
-    return json.loads(m.group(1)) if m else []
+    events = json.loads(m.group(1)) if m else []
+    for old, new in CORRECTIONS:
+        events = [e.replace(old, new) for e in events]
+    return events
 
 
 def data_checks():
