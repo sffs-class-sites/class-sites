@@ -9,7 +9,7 @@
   "last_day": "2027-06-09",
   "end_year": 2027
  },
- "built_through": "2026-12-10",
+ "built_through": "2026-12-15",
  "log": {
   "note": "Full text of every email lives in Google Docs in the bot's Drive, one document per stream per school year. Each email is a dated heading; the pipeline fills doc_url and the per-source anchor once the documents exist.",
   "docs": {
@@ -716,6 +716,12 @@
    "stream": "circle-back",
    "date": "2026-12-10",
    "subject": "SFFS Circle Back: December 10, 2026"
+  },
+  {
+   "id": "sc-1215",
+   "stream": "school",
+   "date": "2026-12-15",
+   "subject": "[SFFS] Technology Use at Home Survey"
   }
  ],
  "topics": [
@@ -4945,6 +4951,31 @@
      "source": "cb-1210",
      "date": "2026-12-10",
      "note": "Announced."
+    }
+   ]
+  },
+  {
+   "id": "tech-at-home-survey-2027",
+   "kind": "deadline",
+   "audience": "all",
+   "title": "Technology @ Home survey",
+   "summary": "The PGA Digital Wellness Committee asks every family to fill in a short survey about technology at home: The devices you own, your family's boundaries and philosophy, and topics you'd like to learn about. Results will be shared with all families and will shape the school's Ages & Stages tech talks (Middle School in January, Lower School later this spring). A tech road map for K-8 comes out before the Middle School talk. Complete it by Mon Jan 11.",
+   "deadline": {
+    "date": "2027-01-11",
+    "what": "Complete the Technology @ Home survey"
+   },
+   "action": "Complete the survey",
+   "links": [
+    {
+     "label": "Technology @ Home survey",
+     "url": "https://docs.google.com/forms/d/e/1FAIpQLSdkw0uFSmdlYgm0u2MRvahlajwecJiMzBb9LZHVmobX-7aPyQ/viewform"
+    }
+   ],
+   "updates": [
+    {
+     "source": "sc-1215",
+     "date": "2026-12-15",
+     "note": "Announced; survey closes Jan 11."
     }
    ]
   }
