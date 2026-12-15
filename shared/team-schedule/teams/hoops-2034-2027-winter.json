@@ -37,8 +37,8 @@
   },
   "venue": {
     "name": "St. Stephen School",
-    "address": "473 Eucalyptus Dr, San Francisco, CA 94132",
-    "url": "https://share.google/n2aLnKc2Zths2I0fR"
+    "address": "401 Eucalyptus Dr, San Francisco, CA 94132",
+    "url": "https://www.google.com/maps/search/?api=1&query=St.+Stephen+School%2C+401+Eucalyptus+Dr%2C+San+Francisco%2C+CA+94132"
   },
   "games": [
     {"date": "2027-01-03", "time": "11:00", "opponent": "Alvarado Cougars", "home_away": "Away", "court": "Court 2", "uid": "2027-01-03-super-friends@sffs-1st-hoops"},
