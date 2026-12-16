@@ -728,6 +728,12 @@
    "stream": "teachers-3",
    "date": "2026-12-16",
    "subject": "Third Grade Staffing Update: Welcome, Tilda Kapuya!"
+  },
+  {
+   "id": "d3-1216",
+   "stream": "digest-3",
+   "date": "2026-12-16",
+   "subject": "SFFS 3rd Grade | Room Parent Digest | 12-15-26"
   }
  ],
  "topics": [
@@ -4367,9 +4373,11 @@
     "3"
    ],
    "title": "3rd grade ice skating playdate",
-   "summary": "Save the date: An ice skating playdate for 3rd grade families at Yerba Buena Skating Rink, straight after Winter Celebration on Fri Dec 18 (an early dismissal day).",
+   "summary": "An ice skating playdate for 3rd grade families straight after Winter Celebration on Fri Dec 18 (an early dismissal day). Meet for lunch at Super Duper Burger next to the Metreon, then walk over to Yerba Buena Skating Rink for the public skating session, 1–4pm.",
    "when": {
     "date": "2026-12-18",
+    "start_time": "13:00",
+    "end_time": "16:00",
     "location": "Yerba Buena Skating Rink"
    },
    "updates": [
@@ -4377,6 +4385,11 @@
      "source": "d3-1117",
      "date": "2026-11-17",
      "note": "Save the date."
+    },
+    {
+     "source": "d3-1216",
+     "date": "2026-12-16",
+     "note": "Plan added: Lunch at Super Duper Burger by the Metreon, then public skating 1–4pm."
     }
    ]
   },
@@ -4640,7 +4653,7 @@
     "3"
    ],
    "title": "3rd grade field trip: Oakland Museum",
-   "summary": "Save the date: The first of three 3rd grade field trips in the new year, on Thu Jan 14. More details to follow. Parent chaperone sign-ups open Thu Dec 3 at 7pm.",
+   "summary": "The first of three 3rd grade field trips in the new year, on Thu Jan 14. Three parent chaperones are needed from each class; sign up now.",
    "when": {
     "date": "2027-01-14",
     "location": "Oakland Museum"
@@ -4657,6 +4670,11 @@
      "source": "d3-1202",
      "date": "2026-12-02",
      "note": "Announced; chaperone sign-ups open Dec 3 at 7pm."
+    },
+    {
+     "source": "d3-1216",
+     "date": "2026-12-16",
+     "note": "Chaperone sign-up open: Three parents needed per class."
     }
    ]
   },
@@ -4926,9 +4944,11 @@
    "kind": "volunteer",
    "audience": "all",
    "title": "Holiday party at the Stay Over Program",
-   "summary": "Help put on a holiday party for current and former families of the SFUSD Stay Over Program on Wed Dec 23 at Downtown High School: Holiday food, crafts and games. Volunteer for a shift (various times) or contribute supplies through the sign-up. Questions to friendsatsop@gmail.com.",
+   "summary": "Help put on a holiday party for current and former families of the SFUSD Stay Over Program on Wed Dec 23, 10:30–12:30, at Downtown High School: Holiday food, crafts and games. Bring food, host a craft or games table, or donate winter clothing or supplies through the sign-up. Questions to friendsatsop@gmail.com.",
    "when": {
     "date": "2026-12-23",
+    "start_time": "10:30",
+    "end_time": "12:30",
     "location": "Downtown High School"
    },
    "action": "Sign up",
@@ -4943,6 +4963,11 @@
      "source": "cb-1210",
      "date": "2026-12-10",
      "note": "Announced."
+    },
+    {
+     "source": "d3-1216",
+     "date": "2026-12-16",
+     "note": "Time added: 10:30–12:30."
     }
    ]
   },
