@@ -9,7 +9,7 @@
   "last_day": "2027-06-09",
   "end_year": 2027
  },
- "built_through": "2026-12-15",
+ "built_through": "2026-12-16",
  "log": {
   "note": "Full text of every email lives in Google Docs in the bot's Drive, one document per stream per school year. Each email is a dated heading; the pipeline fills doc_url and the per-source anchor once the documents exist.",
   "docs": {
@@ -722,6 +722,12 @@
    "stream": "school",
    "date": "2026-12-15",
    "subject": "[SFFS] Technology Use at Home Survey"
+  },
+  {
+   "id": "t3-1216",
+   "stream": "teachers-3",
+   "date": "2026-12-16",
+   "subject": "Third Grade Staffing Update: Welcome, Tilda Kapuya!"
   }
  ],
  "topics": [
@@ -4846,7 +4852,7 @@
     "3"
    ],
    "title": "3rd grade: Andrea on leave Jan 4 to Feb 22",
-   "summary": "Andrea will be on leave from Jan 4, when school returns from winter break, until Feb 22, after midwinter break. Sara Anderson leads the class while she is away, with Nathaniel Catunao (two years as a 4th grade associate teacher at SFFS) assisting; Stefani keeps supporting the class. Andrea is reachable by email from Jan 19, keeps planning curriculum with the 3rd grade team, and writes the progress reports.",
+   "summary": "Andrea will be on leave from Jan 4, when school returns from winter break, until Feb 22, after midwinter break. Sara Anderson leads the class while she is away. Tilda Kapuya, an experienced teacher who has substituted at SFFS before, is the long-term associate teacher substitute, full-time from Mon Jan 4 to Fri Feb 12; she visited the class on Dec 16 to meet the students. Stefani keeps supporting the class. Andrea is reachable by email from Jan 19, keeps planning curriculum with the 3rd grade team, and writes the progress reports.",
    "when": {
     "date": "2027-01-04",
     "end": "2027-02-22"
@@ -4856,6 +4862,11 @@
      "source": "t3-1208",
      "date": "2026-12-08",
      "note": "Announced."
+    },
+    {
+     "source": "t3-1216",
+     "date": "2026-12-16",
+     "note": "New associate teacher substitute: Tilda Kapuya replaces Nathaniel, full-time Jan 4 to Feb 12."
     }
    ]
   },
