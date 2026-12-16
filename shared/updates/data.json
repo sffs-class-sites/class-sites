@@ -734,6 +734,12 @@
    "stream": "digest-3",
    "date": "2026-12-16",
    "subject": "SFFS 3rd Grade | Room Parent Digest | 12-15-26"
+  },
+  {
+   "id": "d1-1216",
+   "stream": "digest-1",
+   "date": "2026-12-16",
+   "subject": "SFFS 1st Grade | Room Parent Digest | 12-15-26"
   }
  ],
  "topics": [
@@ -1579,7 +1585,7 @@
    "kind": "event",
    "audience": "all",
    "title": "Winter Celebration",
-   "summary": "A school tradition on Fri Dec 18, 10:00–11:30, in the SFFS Gym, with music and dance performances by students from every grade (7th grade only if in Jazz Band or World Band). In the Lower School, Kindergarten, 3rd and 4th grade sing and play; 1st and 2nd grade perform dances from dance class. There is a school-only preview on Thu Dec 17 (no special attire that day). Parents and guardians only, to stay within the gym's capacity. Early dismissal at 11:30: Every family must fill in the special dismissal form, including for students who self-dismiss. Lower School: Pick up from the classroom and check out with the teacher. Middle School: Meet your child in their morning meeting space (5th and 6th grade on the 3rd floor, 7th and 8th on the 2nd floor). Carpool runs 11:30–12:15. ED/A3 runs as usual, but there is no ChoiceLunch, so send lunch. Students wear a solid white top (no logos or graphics) and black or dark pants or a skirt. The performance will be shared via Circle Back in January.",
+   "summary": "A school tradition on Fri Dec 18, 10:00–11:30, in the SFFS Gym, with music and dance performances by students from every grade (7th grade only if in Jazz Band or World Band). In the Lower School, Kindergarten, 3rd and 4th grade sing and play; 1st and 2nd grade perform dances from dance class. There is a school-only preview on Thu Dec 17 (no special attire that day). Parents and guardians only, to stay within the gym's capacity. Early dismissal at 11:30: Every family must fill in the special dismissal form, including for students who self-dismiss. Lower School: Pick up from the classroom and check out with the teacher. Middle School: Meet your child in their morning meeting space (5th and 6th grade on the 3rd floor, 7th and 8th on the 2nd floor). Carpool runs 11:30–12:15. ED/A3 runs as usual, but there is no ChoiceLunch (send lunch) and no enrichment classes. Students wear a solid white top (no logos or graphics) and black or dark pants or a skirt. The performance will be shared via Circle Back in January.",
    "when": {
     "date": "2026-12-18",
     "start_time": "10:00",
@@ -1614,6 +1620,11 @@
      "source": "sp-1204",
      "date": "2026-12-04",
      "note": "Lower School lineup added (K, 3rd, 4th music; 1st, 2nd dance); school-only preview Thu Dec 17."
+    },
+    {
+     "source": "d1-1216",
+     "date": "2026-12-16",
+     "note": "No enrichment classes that afternoon."
     }
    ]
   },
@@ -4800,6 +4811,26 @@
      "source": "cb-1203",
      "date": "2026-12-03",
      "note": "Announced, with RSVP form."
+    }
+   ]
+  },
+  {
+   "id": "g1-grade-coffee-2027-01-21",
+   "kind": "event",
+   "audience": [
+    "1"
+   ],
+   "title": "1st grade coffee with Brenda and Amabelle",
+   "summary": "Save the date: A coffee for 1st grade families with Brenda and Amabelle on Thu Jan 21 at 8:30. Come chat about the grade, share thoughts or concerns about class size, and hear what growth may look like over the next few years.",
+   "when": {
+    "date": "2027-01-21",
+    "start_time": "08:30"
+   },
+   "updates": [
+    {
+     "source": "d1-1216",
+     "date": "2026-12-16",
+     "note": "Save the date."
     }
    ]
   },
