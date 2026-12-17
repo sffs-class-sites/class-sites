@@ -9,7 +9,7 @@
   "last_day": "2027-06-09",
   "end_year": 2027
  },
- "built_through": "2026-12-16",
+ "built_through": "2026-12-17",
  "log": {
   "note": "Full text of every email lives in Google Docs in the bot's Drive, one document per stream per school year. Each email is a dated heading; the pipeline fills doc_url and the per-source anchor once the documents exist.",
   "docs": {
@@ -740,6 +740,12 @@
    "stream": "digest-1",
    "date": "2026-12-16",
    "subject": "SFFS 1st Grade | Room Parent Digest | 12-15-26"
+  },
+  {
+   "id": "sc-1217",
+   "stream": "school",
+   "date": "2026-12-17",
+   "subject": "[SFFS] 2027-28 Important Dates Calendar"
   }
  ],
  "topics": [
@@ -5043,6 +5049,27 @@
      "source": "sc-1215",
      "date": "2026-12-15",
      "note": "Announced; survey closes Jan 11."
+    }
+   ]
+  },
+  {
+   "id": "important-dates-calendar-2027-28",
+   "kind": "notice",
+   "audience": "all",
+   "official": true,
+   "title": "2027-28 Important Dates calendar published",
+   "summary": "The school sent the 2027-28 Important Dates calendar for planning next year. Key dates: First day of school Wed Aug 25, 2027; Fall break Nov 22–26, 2027; Winter break Dec 20–31, 2027; Mid-winter break Feb 21–25, 2028; Spring break Apr 10–14, 2028; Last day of school Wed Jun 7, 2028; Graduation Thu Jun 8, 2028. All of these are already on Important Dates (choose 2027-28 in its year picker).",
+   "links": [
+    {
+     "label": "2027-28 Important Dates calendar (PDF)",
+     "url": "https://drive.google.com/file/d/1oYP7aTu3pdRlu6xRSCK2U3042VlZOBzw/view?usp=drive_link"
+    }
+   ],
+   "updates": [
+    {
+     "source": "sc-1217",
+     "date": "2026-12-17",
+     "note": "Sent."
     }
    ]
   }
