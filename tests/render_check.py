@@ -48,11 +48,16 @@ UPCOMING_JS = """() => {
 
 
 def upcoming_days():
-    """First day of school, plus the day after each date ends: every distinct 'next three'."""
-    events = json.loads((SITE / "shared/important-dates/data.json").read_text())["events"]
-    ends = [e.get("end") or e["date"] for e in events]
-    days = {events[0]["date"]} | {(datetime.date.fromisoformat(x) + datetime.timedelta(days=1)).isoformat() for x in ends}
-    return sorted(d for d in days if sum(x >= d for x in ends) >= 3)
+    """For each school year: its first date, plus the day after each date ends: every distinct 'next three'.
+    The page shows one year at a time, so the three must come from the same year's file."""
+    out = set()
+    d_ = SITE / "shared/important-dates"
+    for f in [d_ / "data.json"] + sorted(d_.glob("data-????-??.json")):
+        events = json.loads(f.read_text())["events"]
+        ends = [e.get("end") or e["date"] for e in events]
+        days = {events[0]["date"]} | {(datetime.date.fromisoformat(x) + datetime.timedelta(days=1)).isoformat() for x in ends}
+        out |= {d for d in days if sum(x >= d for x in ends) >= 3}
+    return sorted(out)
 
 
 def serve(directory, port):
@@ -108,7 +113,7 @@ def main():
                       hashLinks: document.querySelectorAll('a[href^="#"]').length,
                       badLinks: [...document.querySelectorAll('a[href]')].filter(a => a.target !== '_blank' || !/noopener/.test(a.rel)).length,
                       visibleRows: [...document.querySelectorAll('tr.ev')].filter(r => !r.hidden).length,
-                      totalRows: document.querySelectorAll('tr.ev').length,
+                      totalRows: document.querySelectorAll('tr.ev[data-year="' + document.getElementById('year').value + '"]').length,
                       pastVisible: [...document.querySelectorAll('tr.ev')].filter(r => !r.hidden && (r.dataset.dateEnd||r.dataset.date) < '2026-09-16').length,
                       overflowCells: [...document.querySelectorAll('td, .chip, .btn, .add')].filter(e => e.getBoundingClientRect().right > innerWidth + 1 && !e.closest('.row')).length,
                       titleTop: Math.round(document.querySelector('h1').getBoundingClientRect().top - w.getBoundingClientRect().top),
@@ -214,7 +219,7 @@ def main():
                 page.wait_for_timeout(150)
                 check(fr.evaluate("() => !document.getElementById('hdr-more').hidden && document.getElementById('hdr-toggle').textContent === 'Done'"), "phone: Options opens the subhead, PDF link, add-all and calendar chooser")
             n_btn = fr.evaluate("() => [...document.querySelectorAll('tr.ev')].filter(r => r.querySelectorAll('.cal-btn').length === 1).length")
-            check(n_btn == m["totalRows"], f"exactly one add button per date ({n_btn})")
+            check(n_btn == fr.evaluate("() => document.querySelectorAll('tr.ev').length"), f"exactly one add button per date ({n_btn})")
             with ctx.expect_page(timeout=5000) as newp:
                 frame.locator("a.cal-btn").first.click()
             pg = newp.value
@@ -274,6 +279,61 @@ def main():
         page.wait_for_timeout(300)
         check(page.evaluate("() => document.getElementById('class-line').textContent") == "3rd grade · Class of 2034 (preview)", "?grade=3 previews another grade")
         ctx.close()
+
+        # School-year picker (Ahin, 2026-12-16): opens on the year today falls in, rolling over the day after
+        # the last day of school; another year turns the picker amber and shows only that year's dates.
+        print("[school-year picker]")
+        years = [json.loads(f.read_text()) for f in [SITE / "shared/important-dates/data.json"]
+                 + sorted((SITE / "shared/important-dates").glob("data-????-??.json"))]
+        if len(years) < 2:
+            print("  (one school year published: picker checks skipped)")
+        else:
+            y0, y1 = years[0], years[1]
+            ctx = browser.new_context(viewport={"width": 700, "height": 700}, accept_downloads=True)
+            page = ctx.new_page()
+            state_js = """() => { const p = document.getElementById('year'), vis = [...document.querySelectorAll('tr.ev')].filter(r => !r.hidden);
+              return {year: p.value, other: p.classList.contains('other'), years: [...new Set(vis.map(r => r.dataset.year))],
+                      first: vis.length ? vis[0].dataset.date : null, n: vis.length, flag: !!document.querySelector('.next-flag'),
+                      cls: document.getElementById('class-line').textContent,
+                      src: [...document.querySelectorAll('a.source-link')].filter(a => !a.hidden).map(a => a.href)} }"""
+            last0 = next(r for r in json.loads((ROOT / "shared/school-years.json").read_text())["years"]
+                         if r["end_year"] == int(y0["school_year"][:4]) + 1)["last_day"]
+            after = (datetime.date.fromisoformat(last0) + datetime.timedelta(days=1)).isoformat()
+            page.goto(f"http://127.0.0.1:8701/shared/important-dates/?class=2034&today=2026-12-17")
+            page.wait_for_timeout(300)
+            s = page.evaluate(state_js)
+            check(s["year"] == y0["school_year"] and not s["other"] and s["years"] == [y0["school_year"]] and s["flag"],
+                  f"opens on the year under way, only its dates, NEXT UP shown ({s['year']}, {s['years']})")
+            check(len(s["src"]) == 1 and y0["source"]["url"] in s["src"][0], "one PDF link, this year's")
+            page.select_option("#year", y1["school_year"])
+            page.wait_for_timeout(200)
+            s = page.evaluate(state_js)
+            check(s["year"] == y1["school_year"] and s["other"] and s["years"] == [y1["school_year"]] and s["n"] == len(y1["events"]),
+                  f"picking {y1['school_year']} shows all {len(y1['events'])} of its dates and only those ({s['n']}, {s['years']})")
+            check(s["first"] == y1["events"][0]["date"] and not s["flag"], f"next year starts at its first date, no NEXT UP flag ({s['first']})")
+            check(s["cls"] == "2nd grade · Class of 2034", f"class line names the grade in the chosen year ({s['cls']!r})")
+            check(len(s["src"]) == 1 and y1["source"]["url"] in s["src"][0], "PDF link follows the chosen year")
+            with page.expect_download(timeout=5000) as dl:
+                page.locator("#addall").click()
+            txt = pathlib.Path(dl.value.path()).read_text()
+            check(txt.count("BEGIN:VEVENT") == len(y1["events"]) and y1["school_year"][2:] in dl.value.suggested_filename.replace("–", "-"),
+                  f"Add all downloads only the chosen year ({txt.count('BEGIN:VEVENT')}, {dl.value.suggested_filename})")
+            page.goto(f"http://127.0.0.1:8701/shared/important-dates/?today={last0}")
+            page.wait_for_timeout(300)
+            s = page.evaluate(state_js)
+            check(s["year"] == y0["school_year"], f"last day of school ({last0}): still {y0['school_year']} ({s['year']})")
+            page.goto(f"http://127.0.0.1:8701/shared/important-dates/?today={after}")
+            page.wait_for_timeout(300)
+            s = page.evaluate(state_js)
+            check(s["year"] == y1["school_year"] and not s["other"] and s["flag"], f"day after ({after}): opens on {y1['school_year']} with NEXT UP ({s['year']})")
+            page.goto(f"http://127.0.0.1:8701/shared/important-dates/?year={y1['school_year']}&today=2026-12-16")
+            page.wait_for_timeout(300)
+            check(page.evaluate(state_js)["year"] == y1["school_year"], "?year= opens another year")
+            page.goto("http://127.0.0.1:8701/shared/important-dates/?today=2040-01-01")
+            page.wait_for_timeout(300)
+            s = page.evaluate(state_js)
+            check(s["year"] == years[-1]["school_year"] and s["n"] == len(years[-1]["events"]), f"past the newest year: shows the newest, every date ({s['year']}, {s['n']})")
+            ctx.close()
 
         for (fw, fh), need in ((THREE_UP_FRAME, 3), (NARROW_FRAME, 2)):
             print(f"[phone {fw}x{fh}: {need} upcoming dates without scrolling, every day of the year]")

@@ -35,7 +35,7 @@ Repo-wide rules still win: `CLAUDE.md` (personal data, change control) and `docs
    git config user.name "SFQuakerBot" && git config user.email "sfquakerbot@gmail.com"
    ```
 2. **Find what is new.** `python3 build/pending_emails.py --text --json "$RUNNER_TEMP/pending.json"` (any temp path). It lists every email in the email-log index (`shared/updates/sources.json`) that has no source in the ledger (`shared/updates/data.json`), with its cleaned English text from the log Doc. **If it prints "No pending emails", stop here** and reply with one line saying so. Do not push anything.
-3. **Read the ledger.** `shared/updates/data.json`: `school_year`, `streams`, `sources`, `topics`. Also skim `shared/important-dates/data.json` (the official calendar) so you can mark `official: true` on topics that are already on it.
+3. **Read the ledger.** `shared/updates/data.json`: `school_year`, `streams`, `sources`, `topics`. Also skim `shared/important-dates/data.json` and any `data-YYYY-YY.json` beside it (the official calendar, one file per school year) so you can mark `official: true` on topics that are already on it.
 4. **Update the ledger** for every pending email, following the judgment rules below. For each email, whatever you decide about topics, **add a source entry** `{"id", "stream", "date", "subject"}` using the `suggested_id` and the index's stream, date and subject exactly (the build links it to the full text by date and subject). Set `built_through` to the newest source date.
 5. **Check.** All of these must pass; fix the ledger until they do:
    ```

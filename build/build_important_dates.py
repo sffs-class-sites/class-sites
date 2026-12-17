@@ -1,7 +1,13 @@
 #!/usr/bin/env python3
-"""Build the Important Dates embed page from shared/important-dates/data.json.
+"""Build the Important Dates embed page from every school year's data file.
 
-Output: _site/shared/important-dates/index.html (+ data.json, events.ics)
+Input: shared/important-dates/data.json (2026-27) and data-YYYY-YY.json for each later year.
+Output: _site/shared/important-dates/index.html (+ each data file, events.ics for data.json's
+year and events-YYYY-YY.ics for the others).
+
+One page holds every year; a school-year picker in the title row chooses which one shows.
+It opens on the school year today falls in (shared/school-years.json, rolling over the day
+after the last day of school); ?year=YYYY-YY opens another.
 
 Design rules (see docs/architecture.md §7 and the Google Sites playbook):
 - Served by GitHub Pages and embedded BY URL in every class Google Site.
@@ -23,7 +29,8 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import classinfo
 
 ROOT = pathlib.Path(__file__).resolve().parents[1]
-SRC = ROOT / "shared" / "important-dates" / "data.json"
+SRC_DIR = ROOT / "shared" / "important-dates"
+SRC = SRC_DIR / "data.json"
 OUT = ROOT / "_site" / "shared" / "important-dates"
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -116,51 +123,91 @@ def check_uids(events):
         sys.exit("uid check failed:\n  " + "\n  ".join(errors))
 
 
-def build(data):
-    check_uids(data["events"])
-    raw = json.dumps(data, sort_keys=True, ensure_ascii=False).encode()
-    version = f"{data['source']['revised']}.{hashlib.sha256(raw).hexdigest()[:8]}"
-    events = sorted(data["events"], key=lambda e: e["date"])
-    vevents, metas = [], []
+def load_years():
+    """[data] for data.json and every data-YYYY-YY.json, oldest school year first."""
+    paths = [SRC] + sorted(SRC_DIR.glob("data-????-??.json"))
+    years = [json.loads(p.read_text()) for p in paths]
+    for p, y in zip(paths, years):
+        if not re.fullmatch(r"\d{4}-\d{2}", y.get("school_year", "")):
+            sys.exit(f"{p.name}: school_year must be like 2027-28")
+    years.sort(key=lambda y: y["school_year"])
+    if len({y["school_year"] for y in years}) != len(years):
+        sys.exit("two Important Dates files claim the same school_year")
+    return years
+
+
+def year_label(data):
+    """’26–’27, from the data file's title ("Important Dates ’26–’27")."""
+    return data["title"].split()[-1]
+
+
+def build(years):
+    if isinstance(years, dict):
+        years = [years]
+    all_events = [e for y in years for e in y["events"]]
+    check_uids(all_events)
+    raw = json.dumps(years, sort_keys=True, ensure_ascii=False).encode()
+    version = f"{max(y['source']['revised'] for y in years)}.{hashlib.sha256(raw).hexdigest()[:8]}"
+    data = years[0]  # shared wording: star note and category names are the same every year
+    vevents, metas, ics_by_year = [], [], {}
+    year_of = {}
+    for y in years:
+        for e in y["events"]:
+            year_of[e["uid"]] = y["school_year"]
+    events = sorted(all_events, key=lambda e: e["date"])
 
     rows, months_seen = [], []
     for i, e in enumerate(events):
         a = d(e["date"])
+        sy = year_of[e["uid"]]
         mkey = f"m-{a.year}-{a.month:02d}"
         if mkey not in months_seen:
             months_seen.append(mkey)
-            rows.append(f'<tr class="month-row" id="{mkey}" data-month="{mkey}">'
+            rows.append(f'<tr class="month-row" id="{mkey}" data-month="{mkey}" data-year="{sy}">'
                         f'<td colspan="4">{MONTHS_LONG[a.month-1]} {a.year}</td></tr>')
         vevents.append(ics_event(e, e["uid"]))
+        ics_by_year.setdefault(sy, []).append(vevents[-1])
         metas.append({"g": gcal_url(e), "o": outlook_url(e), "f": f"{e['date']}-{slugify(e['title'])}.ics", "t": e["title"]})
         cat = e["cat"]
         star = ' <span class="star" title="{0}" aria-label="{0}">*</span>'.format(html.escape(data["star_note"])) if e.get("star") else ""
         details = f'<div class="event-details">{html.escape(e["details"])}</div>' if e.get("details") else ""
         end_attr = f' data-date-end="{e["end"]}"' if e.get("end") else ""
         rows.append(
-            f'<tr class="ev" data-i="{i}" data-date="{e["date"]}"{end_attr} data-cat="{cat}" data-month="{mkey}">'
+            f'<tr class="ev" data-i="{i}" data-year="{sy}" data-date="{e["date"]}"{end_attr} data-cat="{cat}" data-month="{mkey}">'
             f'<td class="date-cell">{fmt_range(e)}</td>'
             f'<td class="badge-cell"><span class="badge {cat}">{html.escape(e.get("badge") or data["categories"][cat])}</span></td>'
             f'<td class="what-cell"><div class="event-title">{html.escape(e["title"])}{star}</div>{details}</td>'
             f'<td class="action-cell"></td></tr>'
         )
 
+    month_year = {m: year_of[e["uid"]] for e in events for m in [f"m-{d(e['date']).year}-{d(e['date']).month:02d}"]}
     month_btns = "".join(
-        f'<button type="button" class="chip jump" data-jump="{m}">{MONTHS[int(m[-2:])-1]}</button>'
+        f'<button type="button" class="chip jump" data-jump="{m}" data-year="{month_year[m]}">{MONTHS[int(m[-2:])-1]}</button>'
         for m in months_seen)
     cat_btns = '<button type="button" class="chip cat on" data-cat="all" aria-pressed="true">All</button>' + "".join(
         f'<button type="button" class="chip cat" data-cat="{c}" aria-pressed="false"><span class="dot {c}"></span>{html.escape(data["categories"][c])}</button>'
         for c in CAT_ORDER if any(e["cat"] == c for e in events))
-    footer = "".join(f"<p>{html.escape(p)}</p>" for p in data["footer"])
+    footer = "".join(f'<div class="per-year" data-year="{y["school_year"]}">'
+                     + "".join(f"<p>{html.escape(p)}</p>" for p in y["footer"]) + "</div>" for y in years)
+    subtitles = "".join(
+        f'<p class="subtitle per-year" data-year="{y["school_year"]}"><a class="src" href="{html.escape(y["source"]["url"])}" '
+        f'target="_blank" rel="noopener noreferrer">Taken from the school\'s PDF ↗</a> {html.escape(y["subtitle"])}</p>' for y in years)
+    sources = "".join(
+        f'<a class="source-link per-year" data-year="{y["school_year"]}" href="{html.escape(y["source"]["url"])}" '
+        f'target="_blank" rel="noopener noreferrer">{html.escape(y["source"]["label"])} ↗</a>' for y in years)
+    options = "".join(
+        f'<option value="{y["school_year"]}">Academic Year {html.escape(year_label(y))}</option>' for y in years)
+    years_meta = [{"sy": y["school_year"], "end_year": int(y["school_year"][:4]) + 1, "label": year_label(y)} for y in years]
 
     page = TEMPLATE
     for k, v in {
         "{{ID}}": data["id"],
         "{{VERSION}}": version,
-        "{{TITLE}}": html.escape(data["title"]),
-        "{{SUBTITLE}}": html.escape(data["subtitle"]),
-        "{{SOURCE_URL}}": html.escape(data["source"]["url"]),
-        "{{SOURCE_LABEL}}": html.escape(data["source"]["label"]),
+        "{{SUBTITLES}}": subtitles,
+        "{{SOURCES}}": sources,
+        "{{YEAR_OPTIONS}}": options,
+        "{{YEARS_JSON}}": json.dumps(years_meta, ensure_ascii=False),
+        "{{ICS_YEAR_JSON}}": json.dumps([year_of[e["uid"]] for e in events]),
         "{{STAR_NOTE}}": html.escape(data["star_note"]),
         "{{MONTH_BUTTONS}}": month_btns,
         "{{CAT_BUTTONS}}": cat_btns,
@@ -168,12 +215,11 @@ def build(data):
         "{{FOOTER}}": footer,
         "{{ICS_EVENTS_JSON}}": json.dumps(vevents).replace("</", "<\\/"),
         "{{META_JSON}}": json.dumps(metas, ensure_ascii=False).replace("</", "<\\/"),
-        "{{YEAR}}": data["title"].split()[1],
         "{{CLASS_JS}}": classinfo.class_js(),
         "{{LANG_JS}}": classinfo.lang_js(),
     }.items():
         page = page.replace(k, v)
-    return page, ics_calendar(vevents), version
+    return page, {sy: ics_calendar(v) for sy, v in ics_by_year.items()}, version
 
 
 TEMPLATE = r"""<!DOCTYPE html>
@@ -183,7 +229,7 @@ TEMPLATE = r"""<!DOCTYPE html>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="sffs-embed" content="{{ID}}@{{VERSION}}">
 <meta name="robots" content="noindex">
-<title>{{TITLE}}</title>
+<title>Important Dates</title>
 <style>
 :root{
   --ink:#1f2937;--sub:#5b6472;--line:#e2e5ea;--bg:#fff;--panel:#f7f8fa;
@@ -199,7 +245,12 @@ body{overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Rob
 header{margin-bottom:10px}
 h1{font-size:1.35rem;margin:0 0 4px}
 .title-row{display:flex;align-items:center;gap:8px}
-.title-row h1{flex:1 1 auto}
+.title-row h1{flex:0 1 auto;white-space:nowrap}
+.year-pick{flex:0 1 auto;min-width:0;margin-right:auto;font-family:inherit;font-weight:700;font-size:.82rem;line-height:1.2;color:var(--accent);background:var(--accent-light);border:1px solid #c9d5f0;border-radius:999px;padding:5px 26px 5px 10px;cursor:pointer;-webkit-appearance:none;appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%233457a6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 10px center}
+.year-pick.other{color:#7a4a00;background-color:#fdf3e0;border-color:#e8c27a;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='10' height='6'%3E%3Cpath d='M0 0l5 6 5-6z' fill='%237a4a00'/%3E%3C/svg%3E")}
+.year-pick:focus-visible{outline:3px solid #f0a055;outline-offset:2px}
+.per-year[hidden]{display:none}
 .btn.tiny{padding:5px 9px;font-size:.74rem}
 #hdr-toggle[hidden],#hdr-more[hidden]{display:none}
 .subtitle{margin:0 0 10px;color:var(--sub);font-size:.9rem}
@@ -321,12 +372,12 @@ footer p{margin:4px 0}
 <body>
 <div class="wrap" id="wrap">
   <header>
-    <div class="title-row"><h1>{{TITLE}}</h1><button type="button" class="btn tiny" id="hdr-toggle" aria-expanded="false" aria-controls="hdr-more" hidden>Options</button></div>
+    <div class="title-row"><h1>Important Dates</h1><select id="year" class="year-pick" aria-label="School year">{{YEAR_OPTIONS}}</select><button type="button" class="btn tiny" id="hdr-toggle" aria-expanded="false" aria-controls="hdr-more" hidden>Options</button></div>
     <div id="hdr-more">
     <p class="class-line" id="class-line" hidden></p>
-    <p class="subtitle"><a class="src" href="{{SOURCE_URL}}" target="_blank" rel="noopener noreferrer">Taken from the school's PDF ↗</a> {{SUBTITLE}}</p>
+    {{SUBTITLES}}
     <div class="header-actions">
-      <a class="source-link" href="{{SOURCE_URL}}" target="_blank" rel="noopener noreferrer">{{SOURCE_LABEL}} ↗</a>
+      {{SOURCES}}
       <button type="button" class="btn" id="addall">Add all dates to my calendar</button>
     </div>
     <p class="addall-note" id="addall-note"></p>
@@ -368,6 +419,8 @@ footer p{margin:4px 0}
 <script>
 (function(){
   var ICS = {{ICS_EVENTS_JSON}};
+  var ICS_YEAR = {{ICS_YEAR_JSON}};
+  var YEARS = {{YEARS_JSON}};
   var META = {{META_JSON}};
   var KEY = 'sffsCalendarPref', LABEL = {google: 'Google', outlook: 'Outlook', apple: 'Apple'};
   function safeGet(k){ try { return localStorage.getItem(k); } catch(e) { return null; } }
@@ -380,36 +433,56 @@ footer p{margin:4px 0}
   var cats = [].slice.call(document.querySelectorAll('.chip.cat'));
   var showPast = document.getElementById('showpast');
   var empty = document.getElementById('empty');
-  var state = {cat: 'all'};
+  var state = {cat: 'all', year: null};
+  var pick = document.getElementById('year');
+  var perYear = [].slice.call(document.querySelectorAll('.per-year'));
 
   function ymd(s){ var p = s.split('-'); return new Date(+p[0], +p[1]-1, +p[2]); }
   var today = new Date(); today.setHours(0,0,0,0);
   if (/[?&]today=\d{4}-\d{2}-\d{2}/.test(location.search)) { today = ymd(location.search.match(/today=(\d{4}-\d{2}-\d{2})/)[1]); }  // for tests
   function isPast(r){ return ymd(r.getAttribute('data-date-end') || r.getAttribute('data-date')) < today; }
 
-  /* Class and grade (CLAUDE.md section 1): placed with ?class=2034, the header names the grade this
-     school year; ?grade=N previews another. Without ?class= the page is the schoolwide calendar. */
-  var ci = SFFS.classInfo(location.search, today), classLine = document.getElementById('class-line');
-  if (ci.cls) { classLine.textContent = ci.heading; classLine.hidden = false; }
-  document.documentElement.setAttribute('data-class-status', ci.status);
-  var allPast = rows.every(isPast);  // year over or stale calendar: never render empty
+  /* School year (Ahin, 2026-12-16): the page holds every published year and opens on the one today
+     falls in (rolling over the day after the last day of school, shared/school-years.json). If today is
+     past the newest published year, the newest shows; ?year=2027-28 opens another. Picking a year that
+     isn't today's turns the picker amber, so next year's dates are never mistaken for this year's. */
+  var nowEnd = SFFS.schoolYear(today).end_year, current = null;
+  YEARS.forEach(function(y){ if (y.end_year === nowEnd) current = y.sy; });
+  if (!current) current = nowEnd > YEARS[YEARS.length - 1].end_year ? YEARS[YEARS.length - 1].sy : YEARS[0].sy;
+  var asked = /[?&]year=(\d{4}-\d{2})(?:&|$)/.exec(location.search);
+  state.year = asked && YEARS.some(function(y){ return y.sy === asked[1]; }) ? asked[1] : current;
 
-  var upcoming = null;
+  /* Class and grade (CLAUDE.md section 1): placed with ?class=2034, the header names the grade in the
+     chosen school year; ?grade=N previews another. Without ?class= the page is the schoolwide calendar. */
+  var classLine = document.getElementById('class-line');
+  function firstDay(sy){ var e = +sy.slice(0, 4) + 1; for (var i = 0; i < SFFS.YEARS.length; i++) if (SFFS.YEARS[i].end_year === e) return ymd(SFFS.YEARS[i].first_day); return new Date(e - 1, 8, 1); }
+  function classFor(sy){
+    var ci = SFFS.classInfo(location.search, sy === current ? today : firstDay(sy));
+    classLine.hidden = !ci.cls; if (ci.cls) classLine.textContent = ci.heading;
+    document.documentElement.setAttribute('data-class-status', ci.status);
+  }
+  function inYear(r){ return r.getAttribute('data-year') === state.year; }
+
   rows.forEach(function(r){
     var a = ymd(r.getAttribute('data-date')), b = ymd(r.getAttribute('data-date-end') || r.getAttribute('data-date'));
     if (a <= today && today <= b) r.classList.add('today');
-    if (!upcoming && b >= today) upcoming = r;
   });
-  if (upcoming && !upcoming.classList.contains('today')) {
-    var flag = document.createElement('span'); flag.className = 'next-flag'; flag.textContent = innerWidth <= 400 ? 'NEXT' : 'NEXT UP';
+  var flag = document.createElement('span'); flag.className = 'next-flag'; flag.textContent = innerWidth <= 400 ? 'NEXT' : 'NEXT UP';
+  function placeFlag(){
+    /* Only in the year now under way: in another year "next" would mean nothing. */
+    if (flag.parentNode) flag.parentNode.removeChild(flag);
+    if (state.year !== current) return;
+    var up = null;
+    rows.forEach(function(r){ if (!up && inYear(r) && !isPast(r)) up = r; });
     /* Narrow frames: under the date, where there is room beside a two-line title. */
-    upcoming.querySelector(innerWidth <= 400 ? '.date-cell' : '.event-title').appendChild(flag);
+    if (up && !up.classList.contains('today')) up.querySelector(innerWidth <= 400 ? '.date-cell' : '.event-title').appendChild(flag);
   }
 
   function apply(){
+    var allPast = rows.every(function(r){ return !inYear(r) || isPast(r); });  // year over or stale calendar: never render empty
     var past = showPast.checked || allPast, any = false;
     rows.forEach(function(r){
-      var hide = (!past && isPast(r)) || (state.cat !== 'all' && r.getAttribute('data-cat') !== state.cat);
+      var hide = !inYear(r) || (!past && isPast(r)) || (state.cat !== 'all' && r.getAttribute('data-cat') !== state.cat);
       r.hidden = hide; if (!hide) any = true;
     });
     months.forEach(function(m){
@@ -419,6 +492,10 @@ footer p{margin:4px 0}
       jumps.forEach(function(j){ if (j.getAttribute('data-jump') === key) j.hidden = !vis; });
     });
     empty.hidden = any;
+    perYear.forEach(function(el){ el.hidden = el.getAttribute('data-year') !== state.year; });
+    pick.value = state.year;
+    pick.classList.toggle('other', state.year !== current);
+    pick.title = state.year !== current ? 'Not the school year under way now' : '';
     cats.forEach(function(c){ var on = c.getAttribute('data-cat') === state.cat; c.classList.toggle('on', on); c.setAttribute('aria-pressed', on); });
     hint();
   }
@@ -444,6 +521,10 @@ footer p{margin:4px 0}
   if (window.self !== window.top) full.hidden = false;
   jumps.forEach(function(j){ j.addEventListener('click', function(){ jump(j.getAttribute('data-jump')); }); });
   showPast.addEventListener('change', apply);
+  pick.addEventListener('change', function(){
+    state.year = pick.value; classFor(state.year); placeFlag(); apply();
+    w.scrollTop = 0;
+  });
 
   function download(name, text){
     var blob = new Blob([text], {type: 'text/calendar;charset=utf-8'});
@@ -456,7 +537,8 @@ footer p{margin:4px 0}
     return 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//SFFS Class Page//Important Dates//EN\r\nCALSCALE:GREGORIAN\r\n' + list.join('\r\n') + '\r\nEND:VCALENDAR\r\n';
   }
   document.getElementById('addall').addEventListener('click', function(){
-    download('SFFS-{{YEAR}}-important-dates.ics', wrapCal(ICS));
+    var label = YEARS.filter(function(y){ return y.sy === state.year; })[0].label.replace(/[’‘]/g, '');
+    download('SFFS-' + label + '-important-dates.ics', wrapCal(ICS.filter(function(v, i){ return ICS_YEAR[i] === state.year; })));
   });
 
   var NOTE = {
@@ -501,7 +583,7 @@ footer p{margin:4px 0}
   window.addEventListener('resize', hint);
   if (window.ResizeObserver) new ResizeObserver(hint).observe(w);
 
-  apply();
+  classFor(state.year); placeFlag(); apply();
 
   /* Opens at the top, title first, at every width (Ahin, 2026-11-11; it used to scroll to the filter bar on
      load, which hid the header). Phones (<=560px) fold the subhead, PDF link, add-all and calendar choice
@@ -509,7 +591,12 @@ footer p{margin:4px 0}
   var hdrToggle = document.getElementById('hdr-toggle'), hdrMore = document.getElementById('hdr-more');
   function setHdr(open){ hdrMore.hidden = !open; hdrToggle.setAttribute('aria-expanded', open); hdrToggle.textContent = open ? 'Done' : 'Options'; hint(); }
   hdrToggle.addEventListener('click', function(){ setHdr(hdrMore.hidden); });
-  if (window.innerWidth <= 560) { hdrToggle.hidden = false; setHdr(false); }
+  if (window.innerWidth <= 560) {
+    hdrToggle.hidden = false; setHdr(false);
+    /* The full "Academic Year ’26–’27" doesn't fit beside the title and Options on a phone; the picker's
+       aria-label still says "School year". */
+    [].slice.call(pick.options).forEach(function(o, i){ o.textContent = YEARS[i].label; });
+  }
 })();
 </script>
 </body>
@@ -518,13 +605,18 @@ footer p{margin:4px 0}
 
 
 def main():
-    data = json.loads(SRC.read_text())
-    page, ics, version = build(data)
+    years = load_years()
+    page, ics, version = build(years)
     OUT.mkdir(parents=True, exist_ok=True)
     (OUT / "index.html").write_text(page)
-    (OUT / "events.ics").write_text(ics)
-    (OUT / "data.json").write_text(json.dumps(data, ensure_ascii=False, indent=2))
-    print(f"important-dates@{version}: {len(data['events'])} events -> {OUT / 'index.html'} ({len(page)} bytes)")
+    for i, y in enumerate(years):
+        # data.json and events.ics keep the first year (the Updates embed reads data.json); later years
+        # get their own files.
+        sfx = "" if i == 0 else f"-{y['school_year']}"
+        (OUT / f"events{sfx}.ics").write_text(ics[y["school_year"]])
+        (OUT / f"data{sfx}.json").write_text(json.dumps(y, ensure_ascii=False, indent=2))
+    n = sum(len(y["events"]) for y in years)
+    print(f"important-dates@{version}: {n} events in {len(years)} school years -> {OUT / 'index.html'} ({len(page)} bytes)")
 
 
 if __name__ == "__main__":
