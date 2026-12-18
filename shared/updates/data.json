@@ -746,6 +746,18 @@
    "stream": "school",
    "date": "2026-12-17",
    "subject": "[SFFS] 2027-28 Important Dates Calendar"
+  },
+  {
+   "id": "cb-1217",
+   "stream": "circle-back",
+   "date": "2026-12-17",
+   "subject": "SFFS Circle Back: December 17, 2026"
+  },
+  {
+   "id": "hd-1217",
+   "stream": "head",
+   "date": "2026-12-17",
+   "subject": "From the Head's Desk: December 17, 2026"
   }
  ],
  "topics": [
@@ -1779,7 +1791,7 @@
    "kind": "notice",
    "audience": "all",
    "title": "Annual Fund",
-   "summary": "Goal $1.2M. Every trustee and administrative leader has given, plus a third of faculty and staff. A class volunteer will be in touch. The school asks for a gift or pledge by Thu Dec 31. Latest: More than half of families, over $600,000 raised (Dec 10).",
+   "summary": "Goal $1.2M. Every trustee and administrative leader has given, plus a third of faculty and staff. A class volunteer will be in touch. The school asks for a gift or pledge by Thu Dec 31. Latest: Over $700,000 raised, with gifts from 60% of families, half of faculty and staff, and every trustee (Dec 17).",
    "action": "Make a gift",
    "links": [
     {
@@ -1827,6 +1839,11 @@
      "source": "cb-1210",
      "date": "2026-12-10",
      "note": "More than half of families; over $600,000."
+    },
+    {
+     "source": "hd-1217",
+     "date": "2026-12-17",
+     "note": "60% of families; over $700,000."
     }
    ],
    "pin": true
@@ -2053,7 +2070,7 @@
    "kind": "notice",
    "audience": "all",
    "title": "Lost and Found",
-   "summary": "Missing water bottles or clothing? Check the Lost and Found on the first floor near room 118. Racks will be out on the patio or in the lobby at ED/A3 dismissal and at Winter Celebration on Fri Dec 18. Unclaimed items are donated over Winter Break.",
+   "summary": "Missing water bottles or clothing? Check the Lost and Found on the first floor near room 118. Racks will be out on the patio or in the lobby at ED/A3 dismissal and at Winter Celebration on Fri Dec 18. This is the last week: Unclaimed items are donated over Winter Break.",
    "updates": [
     {
      "source": "cb-1105",
@@ -2064,6 +2081,11 @@
      "source": "cb-1119",
      "date": "2026-11-19",
      "note": "Racks will be out at ED/A3 dismissal and at Winter Celebration on Dec 18."
+    },
+    {
+     "source": "cb-1217",
+     "date": "2026-12-17",
+     "note": "Last week before items are donated."
     }
    ]
   },
@@ -2721,10 +2743,10 @@
    "kind": "notice",
    "audience": "middle",
    "title": "Middle School athletics: Volleyball and cross country",
-   "summary": "Circle Back lists each week's games. SFAL volleyball playoffs ran to Fri Nov 13, and basketball season began Mon Nov 16. Basketball games are under way: 6th, 7th and 8th grade teams play Thu Dec 10, Fri Dec 11 and Mon Dec 14. The full schedule is in the Family Portal's athletics calendar.",
+   "summary": "Circle Back lists each week's games. SFAL volleyball playoffs ran to Fri Nov 13, and basketball season began Mon Nov 16. Basketball games are under way; no games before winter break. After the break, 6th, 7th and 8th grade teams play Fri Jan 8 (vs Live Oak) and Mon Jan 11 (vs Gateway and CDS). The full schedule is in the Family Portal's athletics calendar.",
    "when": {
     "date": "2026-11-06",
-    "end": "2026-12-10",
+    "end": "2027-01-11",
     "location": "SFFS"
    },
    "links": [
@@ -2763,6 +2785,11 @@
      "source": "cb-1210",
      "date": "2026-12-10",
      "note": "Basketball games listed for Dec 10, 11 and 14."
+    },
+    {
+     "source": "cb-1217",
+     "date": "2026-12-17",
+     "note": "Next games after winter break: Fri Jan 8 and Mon Jan 11."
     }
    ]
   },
@@ -4798,7 +4825,7 @@
    "kind": "event",
    "audience": "all",
    "title": "Quaker Values Night",
-   "summary": "The annual parent education evening on Quaker teaching and practice at SFFS. This year a panel of four alumni talks about their SFFS education and how it has shaped their lives. Please RSVP so the school knows how many to expect.",
+   "summary": "The annual parent education evening on Quaker teaching and practice at SFFS. This year a panel of three alumni talks about their SFFS education and how it has shaped their lives. Please RSVP so the school knows how many to expect.",
    "when": {
     "date": "2027-01-07",
     "start_time": "18:00",
@@ -4817,6 +4844,11 @@
      "source": "cb-1203",
      "date": "2026-12-03",
      "note": "Announced, with RSVP form."
+    },
+    {
+     "source": "cb-1217",
+     "date": "2026-12-17",
+     "note": "Panel is now three alumni."
     }
    ]
   },
@@ -5068,6 +5100,81 @@
    "updates": [
     {
      "source": "sc-1217",
+     "date": "2026-12-17",
+     "note": "Sent."
+    }
+   ]
+  },
+  {
+   "id": "ages-stages-ms-3-tech-2027-01-12",
+   "kind": "event",
+   "audience": "middle",
+   "title": "Middle School Ages & Stages III: Your kids and tech",
+   "summary": "A discussion on students and technology with Middle School Head Sarah Wolf, Learning Commons Coordinator Jason Stone and Counseling and Wellness Coordinator Katherine Preston: How to support your child's social and emotional growth as they start using social media and digital communication, with advice from other middle school parents on setting guidelines and expectations at home. Please RSVP.",
+   "when": {
+    "date": "2027-01-12",
+    "start_time": "09:00",
+    "end_time": "10:00",
+    "location": "Meeting Room"
+   },
+   "action": "RSVP",
+   "links": [
+    {
+     "label": "RSVP",
+     "url": "https://docs.google.com/forms/d/e/1FAIpQLSdXl8os97np0pbMSTrgEzoDwd4tE6SjQUue4j54gFXy-icWTA/viewform"
+    }
+   ],
+   "updates": [
+    {
+     "source": "cb-1217",
+     "date": "2026-12-17",
+     "note": "Announced, with RSVP form."
+    }
+   ]
+  },
+  {
+   "id": "pga-eib-meeting-2027-01",
+   "kind": "event",
+   "audience": "all",
+   "title": "PGA Equity, Inclusion & Belonging Committee meeting (January)",
+   "summary": "The second EI&B committee meeting of the year: Preparing this year's MLK celebration, parent education ideas and more. In person at 260 Valencia is encouraged; Zoom is available. Please RSVP if you plan to attend.",
+   "when": {
+    "date": "2027-01-05",
+    "start_time": "16:00",
+    "end_time": "17:30",
+    "location": "260 Valencia / Zoom"
+   },
+   "action": "RSVP",
+   "links": [
+    {
+     "label": "RSVP",
+     "url": "https://docs.google.com/forms/d/e/1FAIpQLSdu6It8XpMhrGAFnLGoY_Tjaka4S2Rajp3GQoX4yXws8Jcs9g/viewform?usp=publish-editor"
+    }
+   ],
+   "updates": [
+    {
+     "source": "cb-1217",
+     "date": "2026-12-17",
+     "note": "Announced, with RSVP form."
+    }
+   ]
+  },
+  {
+   "id": "letter-2026-12-17",
+   "kind": "letter",
+   "audience": "all",
+   "title": "Head's letter: Gratitude before winter break",
+   "summary": "Brenda Leaks thanks families for their welcome in her first months at Friends and reflects on the Candlelight Meeting for Worship, a tradition from the school's first years, as a reminder to pause before the break. The Annual Fund has passed $700,000 toward its $1.2M goal, with gifts from 60% of families, half of faculty and staff, and every trustee; families who have not given yet are invited to. She wishes everyone a restorative winter break.",
+   "action": "Make a gift",
+   "links": [
+    {
+     "label": "Make a gift",
+     "url": "https://www.boostmyschool.com/orgs/sffriendsschool/campaigns/sffs-annual-fund"
+    }
+   ],
+   "updates": [
+    {
+     "source": "hd-1217",
      "date": "2026-12-17",
      "note": "Sent."
     }
