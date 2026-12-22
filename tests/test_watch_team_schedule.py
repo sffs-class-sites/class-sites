@@ -64,6 +64,33 @@ check(r["status"] == "failed" and s.startswith("Team schedule check could not ru
 r = w.check_team(TEAM, getter(page="<p>Schedules coming soon</p>"))
 check(r["status"] == "failed" and "no schedule link" in r["lines"][0], "a league page without the link is reported")
 
+r = w.check_team(TEAM, getter(page="<title>\n Site down </title>"))
+check('titled "Site down"' in r["lines"][0], "a page without the link is described, so the email hints at the cause")
+
+
+def flaky(bad_pages):
+    """A league page that lacks the link the first bad_pages times it is opened."""
+    left = [bad_pages]
+
+    def get(url):
+        if "/export?format=csv" not in url and left[0]:
+            left[0] -= 1
+            return "<p>Back soon</p>"
+        return getter()(url)
+    return get
+
+
+slept = []
+r = w.check_with_retries(TEAM, flaky(1), sleep=slept.append)
+check(r["status"] == "ok" and slept == [60] and w.compose(TEAM, r)[0] is None, "a one-off bad page is retried and sends no email")
+slept.clear()
+r = w.check_with_retries(TEAM, flaky(99), sleep=slept.append)
+s, b = w.compose(TEAM, r)
+check(r["status"] == "failed" and slept == [60, 300, 900] and "tried 4 times over about 21 minutes" in b, "a page that stays bad is emailed after 4 tries")
+slept.clear()
+r = w.check_with_retries(TEAM, getter(sheet=moved), sleep=slept.append)
+check(r["status"] == "changed" and slept == [], "a changed game is reported at once, without retrying")
+
 old = copy.deepcopy(TEAM)
 old["source"]["url"] = "https://docs.google.com/spreadsheets/d/1yt4BqKV1B9GRYvB8HigbZp232yIL1bL7k44elidcheU/edit"
 r = w.check_team(old, getter())

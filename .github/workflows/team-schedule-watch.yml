@@ -3,7 +3,8 @@ name: Team schedule watch
 # Tuesdays: compares each watched team's games (shared/team-schedule/teams/*.json with a "watch"
 # block) with the league's own published schedule, and emails Ahin if a game was added, removed
 # or changed, if the league moved its schedule to another sheet, or if the check could not run
-# (build/watch_team_schedule.py). A clean week sends nothing. Asked for by Ahin 2026-12-14,
+# (build/watch_team_schedule.py). A failed check is retried for about 21 minutes before it is
+# emailed. A clean week sends nothing. Asked for by Ahin 2026-12-14,
 # after the league deleted the sheet the basketball schedule was first copied from.
 # Needs:
 #   secret   BOT_GMAIL_APP_PASSWORD  App Password for sfquakerbot@gmail.com (sends the email)
