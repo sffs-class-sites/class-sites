@@ -10,7 +10,9 @@ For every team file in shared/team-schedule/teams/ with a "watch" block, this:
 
 It emails (with --send) only when something needs a person: a game added, removed or
 changed, the league moving to a different sheet, or the check itself failing (page down,
-link gone, team not found). A clean week sends nothing; the job summary says so. Decided
+link gone, team not found). A failed check is tried again after 1, 5 and 15 minutes before it
+counts: on 2026-12-22 the league's page came back once without its schedule link and was
+normal again within about two hours. A clean week sends nothing; the job summary says so. Decided
 with Ahin 2026-12-14; run by .github/workflows/team-schedule-watch.yml on Tuesdays.
 
 The team file is not changed here: a correction is a PR to the team file, so families'
@@ -28,6 +30,7 @@ import os
 import pathlib
 import re
 import sys
+import time
 import urllib.request
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -38,6 +41,7 @@ REPO = "https://github.com/sffs-class-sites/class-sites"
 UA = "Mozilla/5.0 (compatible; schedule-check)"
 SHEET_RE = re.compile(r"https://docs\.google\.com/spreadsheets/d/([A-Za-z0-9_-]+)[^\"'\s<>]*")
 FIELDS = ("time", "court", "location", "opponent", "home_away")
+RETRY_WAITS = (60, 300, 900)   # seconds before each further try when a check fails
 LABEL = {"time": "time", "court": "court", "location": "place", "opponent": "opponent", "home_away": "home/away"}
 
 
@@ -70,8 +74,11 @@ def sheet_link(page_html, link_text):
     ids = {x[0] for x in links}
     if len(ids) == 1:
         return links[0][:2]
+    title = re.search(r"<title[^>]*>(.*?)</title>", page_html, re.S | re.I)
+    title = re.sub(r"\s+", " ", html.unescape(title.group(1))).strip()[:80] if title else ""
     raise CheckFailed(f"no schedule link with the words \"{link_text}\" on the league page "
-                      f"({len(ids)} Google Sheets links found)")
+                      f"({len(ids)} Google Sheets links found; the page was titled \"{title}\", "
+                      f"{len(page_html)} characters)")
 
 
 def sheet_id(url):
@@ -178,6 +185,20 @@ def check_team(team, get=fetch):
     return {"status": "changed" if lines else "ok", "lines": lines, "sheet": url}
 
 
+def check_with_retries(team, get=fetch, waits=RETRY_WAITS, sleep=time.sleep):
+    """check_team, tried again after each wait while it fails; the result carries the number of tries."""
+    result = check_team(team, get)
+    tries = 1
+    for wait in waits:
+        if result["status"] != "failed":
+            break
+        print(f"Try {tries} failed: {result['lines'][0]}. Trying again in {wait // 60} min.", flush=True)
+        sleep(wait)
+        result = check_team(team, get)
+        tries += 1
+    return {**result, "tries": tries}
+
+
 def compose(team, result):
     name = team["title"]
     if result["status"] == "ok":
@@ -185,8 +206,10 @@ def compose(team, result):
     if result["status"] == "failed":
         subject = f"Team schedule check could not run: {team['team']}"
         lines = [f"The weekly check of {name} against the league's schedule could not run:", "",
-                 f"  {result['lines'][0]}", "",
-                 f"League page: {team['watch']['page']}"]
+                 f"  {result['lines'][0]}", ""]
+        if result.get("tries", 1) > 1:
+            lines += [f"It was tried {result['tries']} times over about {sum(RETRY_WAITS) // 60} minutes.", ""]
+        lines.append(f"League page: {team['watch']['page']}")
     else:
         n = len(result["lines"])
         subject = f"Team schedule changed: {team['team']} ({n} {'change' if n == 1 else 'changes'})"
@@ -213,7 +236,7 @@ def main():
         if max(g["date"] for g in t["games"]) < today:
             print(f"{t['title']}: season over, not checked.")
             continue
-        r = check_team(t)
+        r = check_with_retries(t)
         subject, body = compose(t, r)
         print(f"### {subject or 'No change'}\n\n```\n{body}\n```\n")
         if subject and a.send:
